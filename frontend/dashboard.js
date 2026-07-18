@@ -1872,18 +1872,6 @@ const OVERLAY = {
 
     close(name) {
 
-        if (
-            name === "compose"
-        ) {
-
-            ATTACHMENT_TRACE.record(
-                "overlay-close-compose",
-                {},
-                true
-            );
-
-        }
-
         const element =
 
             this.element(name);
@@ -1943,12 +1931,6 @@ const OVERLAY = {
     },
 
     closeAll() {
-
-        ATTACHMENT_TRACE.record(
-            "overlay-close-all",
-            {},
-            true
-        );
 
         Object.keys(
 
@@ -2954,296 +2936,6 @@ const EMAIL_ACTIONS = {
    COMPOSE MANAGER
 ========================================================================== */
 
-const ATTACHMENT_TRACE = {
-
-    active: false,
-
-    entries: [],
-
-    storageKey: "damail.attachment-trace",
-
-    observer: null,
-
-    cleanupTimer: null,
-
-    handlers: null,
-
-    persist() {
-
-        try {
-
-            sessionStorage.setItem(
-
-                this.storageKey,
-
-                JSON.stringify(this.entries)
-
-            );
-
-        }
-
-        catch {
-
-            // Tracing must never affect the compose flow.
-
-        }
-
-    },
-
-    restore() {
-
-        try {
-
-            const saved =
-
-                JSON.parse(
-
-                    sessionStorage.getItem(this.storageKey) || "[]"
-
-                );
-
-            this.entries = Array.isArray(saved) ? saved : [];
-
-            if (this.entries.length) {
-
-                this.entries.push({
-
-                    event: "page-restored",
-
-                    timestamp: new Date().toISOString(),
-
-                    navigationType:
-
-                        performance.getEntriesByType("navigation")[0]?.type || null
-
-                });
-
-                this.persist();
-
-            }
-
-        }
-
-        catch {
-
-            this.entries = [];
-
-        }
-
-        window.__DaMailAttachmentTrace = this.entries;
-
-    },
-
-    record(event, details = {}, includeStack = false) {
-
-        if (!this.active) {
-
-            return;
-
-        }
-
-        const modal = DOM.get("compose-modal");
-
-        const entry = {
-
-            event,
-
-            timestamp: new Date().toISOString(),
-
-            documentHidden: document.hidden,
-
-            composeHidden: modal?.hidden ?? null,
-
-            activeOverlay: OVERLAY.active,
-
-            ...details
-
-        };
-
-        if (includeStack) {
-
-            entry.stack = new Error().stack;
-
-        }
-
-        this.entries.push(entry);
-
-        this.persist();
-
-        console.debug("[DaMail attachment trace]", entry);
-
-    },
-
-    start() {
-
-        this.stop();
-
-        this.active = true;
-
-        this.entries = [];
-
-        try {
-
-            sessionStorage.removeItem(this.storageKey);
-
-        }
-
-        catch {
-
-            // Tracing must never affect the compose flow.
-
-        }
-
-        window.__DaMailAttachmentTrace = this.entries;
-
-        const modal = DOM.get("compose-modal");
-
-        if (modal) {
-
-            this.observer = new MutationObserver(mutations => {
-
-                mutations.forEach(mutation => {
-
-                    this.record("compose-modal-mutation", {
-
-                        attribute: mutation.attributeName,
-
-                        hidden: modal.hidden,
-
-                        className: modal.className
-
-                    });
-
-                });
-
-            });
-
-            this.observer.observe(modal, {
-
-                attributes: true,
-
-                attributeFilter: ["hidden", "class", "style"]
-
-            });
-
-        }
-
-        this.handlers = {
-
-            blur: () => this.record("window-blur"),
-
-            focus: () => this.record("window-focus"),
-
-            visibility: () => this.record("visibilitychange"),
-
-            pagehide: () => this.record("pagehide"),
-
-            beforeunload: event => this.record("beforeunload", {
-
-                defaultPrevented: event.defaultPrevented
-
-            }, true),
-
-            submit: event => this.record("captured-form-submit", {
-
-                formId: event.target?.id || null,
-
-                action: event.target?.action || null,
-
-                submitter: event.submitter?.id || null,
-
-                defaultPrevented: event.defaultPrevented
-
-            }, true),
-
-            reset: event => this.record("captured-form-reset", {
-
-                formId: event.target?.id || null
-
-            }, true)
-
-        };
-
-        window.addEventListener("blur", this.handlers.blur, true);
-
-        window.addEventListener("focus", this.handlers.focus, true);
-
-        window.addEventListener("pagehide", this.handlers.pagehide, true);
-
-        window.addEventListener("beforeunload", this.handlers.beforeunload, true);
-
-        document.addEventListener("visibilitychange", this.handlers.visibility, true);
-
-        document.addEventListener("submit", this.handlers.submit, true);
-
-        document.addEventListener("reset", this.handlers.reset, true);
-
-        this.record("attachment-picker-requested");
-
-        this.cleanupTimer = window.setTimeout(
-
-            () => this.stop(),
-
-            30000
-
-        );
-
-    },
-
-    stop(delay = 0) {
-
-        if (delay > 0) {
-
-            window.clearTimeout(this.cleanupTimer);
-
-            this.cleanupTimer = window.setTimeout(
-
-                () => this.stop(),
-
-                delay
-
-            );
-
-            return;
-
-        }
-
-        window.clearTimeout(this.cleanupTimer);
-
-        this.cleanupTimer = null;
-
-        this.observer?.disconnect();
-
-        this.observer = null;
-
-        if (this.handlers) {
-
-            window.removeEventListener("blur", this.handlers.blur, true);
-
-            window.removeEventListener("focus", this.handlers.focus, true);
-
-            window.removeEventListener("pagehide", this.handlers.pagehide, true);
-
-            window.removeEventListener("beforeunload", this.handlers.beforeunload, true);
-
-            document.removeEventListener("visibilitychange", this.handlers.visibility, true);
-
-            document.removeEventListener("submit", this.handlers.submit, true);
-
-            document.removeEventListener("reset", this.handlers.reset, true);
-
-        }
-
-        this.handlers = null;
-
-        this.active = false;
-
-    }
-
-};
-
-ATTACHMENT_TRACE.restore();
-
 const COMPOSE = {
 
     mode: "new",
@@ -3293,8 +2985,6 @@ const COMPOSE = {
     },
 
     reset() {
-
-        ATTACHMENT_TRACE.record("compose-reset", {}, true);
 
         this.mode = "new";
 
@@ -3440,8 +3130,6 @@ const COMPOSE = {
 
     close() {
 
-        ATTACHMENT_TRACE.record("compose-close", {}, true);
-
         this.reset();
 
         OVERLAY.close("compose");
@@ -3474,12 +3162,6 @@ const COMPOSE = {
 
     setAttachments(files) {
 
-        ATTACHMENT_TRACE.record("file-input-change", {
-
-            files: files?.length || 0
-
-        });
-
         const selected = Array.from(files || []);
 
         const available =
@@ -3503,14 +3185,6 @@ const COMPOSE = {
     },
 
     addAttachment(file) {
-
-        ATTACHMENT_TRACE.record("attachment-added", {
-
-            name: file?.name || null,
-
-            size: file?.size || 0
-
-        });
 
         if (!file || file.size > CONFIG.MAX_ATTACHMENT_SIZE) {
 
@@ -3554,12 +3228,6 @@ const COMPOSE = {
 
     uploadAttachment(file, attachment) {
 
-        ATTACHMENT_TRACE.record("attachment-upload-created", {
-
-            name: file.name
-
-        });
-
         return new Promise((resolve, reject) => {
 
             const request = new XMLHttpRequest();
@@ -3584,14 +3252,6 @@ const COMPOSE = {
 
             request.upload.onprogress = event => {
 
-                ATTACHMENT_TRACE.record("attachment-upload-progress", {
-
-                    loaded: event.loaded,
-
-                    total: event.total
-
-                });
-
                 if (event.lengthComputable) {
 
                     attachment.progress = Math.round((event.loaded / event.total) * 100);
@@ -3603,12 +3263,6 @@ const COMPOSE = {
             };
 
             request.onload = () => {
-
-                ATTACHMENT_TRACE.record("attachment-upload-complete", {
-
-                    status: request.status
-
-                });
 
                 let payload = null;
 
@@ -3660,8 +3314,6 @@ const COMPOSE = {
 
             request.onerror = () => {
 
-                ATTACHMENT_TRACE.record("attachment-upload-error");
-
                 attachment.status = "error";
 
                 this.renderAttachments();
@@ -3671,8 +3323,6 @@ const COMPOSE = {
             };
 
             request.send(formData);
-
-            ATTACHMENT_TRACE.record("attachment-upload-sent");
 
         }).catch(error => {
 
@@ -6032,14 +5682,6 @@ const EVENTS = {
 
             event => {
 
-                ATTACHMENT_TRACE.record("compose-form-submit", {
-
-                    defaultPrevented: event.defaultPrevented,
-
-                    isTrusted: event.isTrusted
-
-                }, true);
-
                 event.preventDefault();
 
                 COMPOSE.send();
@@ -6071,8 +5713,6 @@ const EVENTS = {
                 event.preventDefault();
 
                 event.stopPropagation();
-
-                ATTACHMENT_TRACE.start();
 
                 DOM.get("compose-attachment")?.click();
 
@@ -6117,22 +5757,6 @@ const EVENTS = {
             () =>
 
                 COMPOSE.toggleMaximize()
-
-        );
-
-        this.on(
-
-            DOM.get("compose-attachment"),
-
-            "cancel",
-
-            () => {
-
-                ATTACHMENT_TRACE.record("file-picker-cancelled");
-
-                ATTACHMENT_TRACE.stop(1000);
-
-            }
 
         );
 
