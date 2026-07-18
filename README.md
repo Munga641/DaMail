@@ -41,4 +41,25 @@ v1.0.0
 
 ## Next Phase
 
+Architecture
+
+Project Structure
+
+Installation
+
+Development
+
+Current Status
+
+Roadmap
+
+Version History
+
+Screenshots (later)
+
+Author
+
+License
+
+
 Electron Desktop Application
