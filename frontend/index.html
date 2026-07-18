@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+
+<html
+
+    lang="en">
+
+<head>
+
+    <!-- ==================================================
+         BASIC DOCUMENT INFORMATION
+    =================================================== -->
+
+    <meta
+
+        charset="UTF-8">
+
+    <meta
+
+        http-equiv="X-UA-Compatible"
+
+        content="IE=edge">
+
+    <meta
+
+        name="viewport"
+
+        content="width=device-width, initial-scale=1.0">
+
+    <!-- ==================================================
+         PAGE INFORMATION
+    =================================================== -->
+
+    <title>
+
+        DaMail | Sign In
+
+    </title>
+
+    <meta
+
+        name="description"
+
+        content="Securely sign in to your DaMail account and access your inbox, contacts, and communication tools.">
+
+    <meta
+
+        name="keywords"
+
+        content="DaMail, Login, Sign In, Email, cAlchemy NexTech">
+
+    <meta
+
+        name="author"
+
+        content="cAlchemy NexTech">
+
+    <meta
+
+        name="theme-color"
+
+        content="#2563eb">
+
+    <!-- ==================================================
+         OPEN GRAPH
+    =================================================== -->
+
+    <meta
+
+        property="og:title"
+
+        content="DaMail">
+
+    <meta
+
+        property="og:description"
+
+        content="Rooted in Africa, Building for the World">
+
+    <meta
+
+        property="og:type"
+
+        content="website">
+
+    <!-- ==================================================
+         FAVICON
+    =================================================== -->
+
+    <link
+
+        rel="icon"
+
+        type="image/png"
+
+        href="assets/images/logo.png">
+
+    <!-- ==================================================
+         GOOGLE FONTS
+    =================================================== -->
+
+    <link
+
+        rel="preconnect"
+
+        href="https://fonts.googleapis.com">
+
+    <link
+
+        rel="preconnect"
+
+        href="https://fonts.gstatic.com"
+
+        crossorigin>
+
+    <link
+
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+
+        rel="stylesheet">
+
+    <!-- ==================================================
+         FONT AWESOME
+    =================================================== -->
+
+    <link
+
+        rel="stylesheet"
+
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ==================================================
+         MAIN STYLESHEET
+    =================================================== -->
+
+    <link
+
+        rel="stylesheet"
+
+        href="style.css">
+
+    <!-- ==================================================
+         APPLICATION CONFIGURATION
+    =================================================== -->
+
+    <script
+
+        id="app-config"
+
+        type="application/json"
+
+        data-api="/api"
+
+        data-version="1.0"
+
+        data-company="cAlchemy NexTech"
+
+        data-register="register.html"
+
+        data-forgot="forgot-password.html"
+
+        data-dashboard="dashboard.html"
+
+        data-terms="terms-of-service.html"
+
+        data-privacy="privacy-policy.html"
+
+        data-about="about.html">
+
+    </script>
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         APPLICATION
+    =================================================== -->
+
+    <div
+
+        id="app"
+
+        class="app">
+                <!-- ==========================================
+             SIGN IN PAGE
+        =========================================== -->
+
+        <main
+
+            id="login-page"
+
+            class="login-page">
+
+            <!-- ======================================
+                 LEFT BRANDING PANEL
+            ======================================= -->
+
+            <section
+
+                id="branding-panel"
+
+                class="branding-panel">
+
+                <!-- ==================================
+                     BACKGROUND OVERLAY
+                =================================== -->
+
+                <div
+
+                    class="branding-overlay">
+
+                </div>
+
+                <!-- ==================================
+                     BRAND CONTENT
+                =================================== -->
+
+                <div
+
+                    class="branding-content">
+
+                    <div
+
+                        class="brand-logo">
+
+                        <img
+
+                            id="brand-logo"
+
+                            src="assets/images/logo.png"
+
+                            alt="DaMail Logo">
+
+                        <div
+
+                            class="brand-text">
+
+                            <h1>
+
+                                DaMail
+
+                            </h1>
+
+                            <p>
+
+                                Rooted in Africa, Building for the World
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div
+
+                        class="hero-content">
+
+                        <span
+
+                            class="hero-tag">
+
+                            Secure • Reliable • Modern
+
+                        </span>
+
+                        <h2>
+
+                            Welcome Back
+
+                        </h2>
+
+                        <p>
+
+                            Sign in to securely access your inbox,
+                            contacts, calendar, notifications, and
+                            everything that makes DaMail your trusted
+                            communication platform.
+
+                        </p>
+
+                    </div>
+
+                    <div
+
+                        class="hero-features">
+
+                        <div
+
+                            class="feature-item">
+
+                            <i
+
+                                class="fa-solid fa-shield-halved">
+
+                            </i>
+
+                            <span>
+
+                                Secure Authentication
+
+                            </span>
+
+                        </div>
+
+                        <div
+
+                            class="feature-item">
+
+                            <i
+
+                                class="fa-solid fa-envelope">
+
+                            </i>
+
+                            <span>
+
+                                Intelligent Email Management
+
+                            </span>
+
+                        </div>
+
+                        <div
+
+                            class="feature-item">
+
+                            <i
+
+                                class="fa-solid fa-cloud">
+
+                            </i>
+
+                            <span>
+
+                                Sync Across All Devices
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 LOGIN PANEL
+            ======================================= -->
+
+            <section
+
+                id="login-panel"
+
+                class="authentication-panel">
+
+                <div
+
+                    class="authentication-container">
+
+                    <!-- ==============================
+                         LOGIN CARD
+                    =============================== -->
+
+                    <section
+
+                        id="login-card"
+
+                        class="authentication-card">
+
+                        <header
+
+                            class="authentication-header">
+
+                            <h2>
+
+                                Sign In
+
+                            </h2>
+
+                            <p>
+
+                                Enter your credentials to continue to
+                                your DaMail account.
+
+                            </p>
+
+                        </header>
+
+                        <!-- ==============================
+                             LOGIN FORM
+                        =============================== -->
+
+                        <form
+
+                            id="login-form"
+
+                            class="authentication-form"
+
+                            autocomplete="on"
+
+                            novalidate>
+                                                    <!-- ==============================
+                             USERNAME / EMAIL
+                        =============================== -->
+
+                        <div
+
+                            class="form-group">
+
+                            <label
+
+                                for="login-identifier">
+
+                                Username or DaMail Email
+
+                            </label>
+
+                            <div
+
+                                class="input-box">
+
+                                <i
+
+                                    class="fa-solid fa-user">
+
+                                </i>
+
+                                <input
+
+                                    id="login-identifier"
+
+                                    name="identifier"
+
+                                    type="text"
+
+                                    autocomplete="username"
+
+                                    placeholder="username or username@damail.com"
+
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ==============================
+                             PASSWORD
+                        =============================== -->
+
+                        <div
+
+                            class="form-group">
+
+                            <label
+
+                                for="login-password">
+
+                                Password
+
+                            </label>
+
+                            <div
+
+                                class="input-box">
+
+                                <i
+
+                                    class="fa-solid fa-lock">
+
+                                </i>
+
+                                <input
+
+                                    id="login-password"
+
+                                    name="password"
+
+                                    type="password"
+
+                                    autocomplete="current-password"
+
+                                    required>
+
+                                <button
+
+                                    id="toggle-login-password"
+
+                                    class="password-toggle"
+
+                                    type="button"
+
+                                    aria-label="Show Password">
+
+                                    <i
+
+                                        class="fa-solid fa-eye">
+
+                                    </i>
+
+                                </button>
+
+                            </div>
+
+                            <small
+
+                                id="caps-lock-warning"
+
+                                class="field-status"
+
+                                hidden>
+
+                                Caps Lock is ON
+
+                            </small>
+
+                        </div>
+
+                        <!-- ==============================
+                             LOGIN OPTIONS
+                        =============================== -->
+
+                        <div
+
+                            class="authentication-options">
+
+                            <label
+
+                                class="checkbox-group">
+
+                                <input
+
+                                    id="remember-me"
+
+                                    name="rememberMe"
+
+                                    type="checkbox">
+
+                                <span>
+
+                                    Remember Me
+
+                                </span>
+
+                            </label>
+
+                            <a
+
+                                id="forgot-password-link"
+
+                                href="forgot-password.html">
+
+                                Forgot Password?
+
+                            </a>
+
+                        </div>
+
+                        <!-- ==============================
+                             LOGIN BUTTON
+                        =============================== -->
+
+                        <button
+
+                            id="login-button"
+
+                            class="primary-button"
+
+                            type="submit">
+
+                            <span>
+
+                                Sign In
+
+                            </span>
+
+                            <i
+
+                                class="fa-solid fa-arrow-right-to-bracket">
+
+                            </i>
+
+                        </button>
+
+                        <!-- ==============================
+                             DIVIDER
+                        =============================== -->
+
+                        <div
+
+                            class="authentication-divider">
+
+                            <span>
+
+                                OR
+
+                            </span>
+
+                        </div>
+
+                        <!-- ==============================
+                             CREATE ACCOUNT
+                        =============================== -->
+
+                        <div
+
+                            class="authentication-links">
+
+                            <p>
+
+                                Don't have a DaMail account?
+
+                            </p>
+
+                            <a
+
+                                href="register.html"
+
+                                class="secondary-button">
+
+                                Create Account
+
+                            </a>
+
+                        </div>
+                                                <!-- ==============================
+                             LOGIN STATUS
+                        =============================== -->
+
+                        <div
+
+                            id="login-status"
+
+                            class="authentication-status"
+
+                            hidden>
+
+                            <i
+
+                                class="fa-solid fa-circle-info">
+
+                            </i>
+
+                            <span
+
+                                id="login-status-message">
+
+                                Authenticating...
+
+                            </span>
+
+                        </div>
+
+                    </form>
+
+                    <!-- ==============================
+                         SERVER STATUS
+                    =============================== -->
+
+                    <div
+
+                        id="server-status"
+
+                        class="server-status">
+
+                        <span
+
+                            id="status-indicator"
+
+                            class="status-indicator">
+
+                        </span>
+
+                        <span
+
+                            id="status-text">
+
+                            Connecting securely to DaMail...
+
+                        </span>
+
+                    </div>
+
+                    <!-- ==============================
+                         FOOTER NAVIGATION
+                    =============================== -->
+
+                    <footer
+
+                        class="authentication-footer">
+
+                        <nav
+
+                            class="footer-links">
+
+                            <a
+
+                                href="about.html">
+
+                                About DaMail
+
+                            </a>
+
+                            <a
+
+                                href="terms-of-service.html">
+
+                                Terms of Service
+
+                            </a>
+
+                            <a
+
+                                href="privacy-policy.html">
+
+                                Privacy Policy
+
+                            </a>
+
+                        </nav>
+
+                        <p>
+
+                            ©
+
+                            <span
+
+                                id="current-year">
+
+                                2026
+
+                            </span>
+
+                            cAlchemy NexTech
+
+                        </p>
+
+                        <small>
+
+                            A product of cAlchemy NexTech
+
+                        </small>
+
+                        <small>
+
+                            Rooted in Africa, Building for the World
+
+                        </small>
+
+                    </footer>
+
+                </div>
+
+            </section>
+
+        </main>
+                <!-- ==========================================
+             THEME TOGGLE
+        =========================================== -->
+
+        <button
+
+            id="theme-toggle"
+
+            class="theme-toggle"
+
+            type="button"
+
+            aria-label="Toggle Theme"
+
+            title="Switch Theme">
+
+            <i
+
+                class="fa-solid fa-moon">
+
+            </i>
+
+        </button>
+
+        <!-- ==========================================
+             LOADING OVERLAY
+        =========================================== -->
+
+        <div
+
+            id="loading-overlay"
+
+            class="loading-overlay"
+
+            hidden>
+
+            <div
+
+                class="loading-box">
+
+                <div
+
+                    class="spinner">
+
+                </div>
+
+                <h3>
+
+                    Signing You In...
+
+                </h3>
+
+                <p
+
+                    id="loading-message">
+
+                    Please wait while we securely authenticate your
+                    account.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             TOAST NOTIFICATIONS
+        =========================================== -->
+
+        <div
+
+            id="toast-container"
+
+            class="toast-container"
+
+            aria-live="polite"
+
+            aria-atomic="true">
+
+        </div>
+
+        <!-- ==========================================
+             GLOBAL OVERLAY
+        =========================================== -->
+
+        <div
+
+            id="global-overlay"
+
+            class="global-overlay"
+
+            hidden>
+
+        </div>
+
+        <!-- ==========================================
+             APPLICATION STATUS
+        =========================================== -->
+
+        <div
+
+            id="application-status"
+
+            class="sr-only"
+
+            role="status"
+
+            aria-live="polite"
+
+            aria-atomic="true">
+
+        </div>
+
+        <!-- ==========================================
+             VERSION
+        =========================================== -->
+
+        <div
+
+            id="app-version"
+
+            class="app-version">
+
+            Version 1.0
+
+        </div>
+
+        <!-- ==========================================
+             NOSCRIPT
+        =========================================== -->
+
+        <noscript>
+
+            <div
+
+                class="noscript-warning">
+
+                <i
+
+                    class="fa-solid fa-triangle-exclamation">
+
+                </i>
+
+                <div>
+
+                    <h3>
+
+                        JavaScript Required
+
+                    </h3>
+
+                    <p>
+
+                        JavaScript is required to securely sign in to
+                        your DaMail account and access all platform
+                        features.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </noscript>
+
+    </div>
+
+    <!-- ==============================================
+         MAIN SCRIPT
+    =============================================== -->
+
+    <script
+
+        src="script.js"
+
+        defer>
+
+    </script>
+
+</body>
+
+</html>

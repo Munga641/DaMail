@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+
+<html
+    lang="en">
+
+<head>
+
+    <!-- ======================================================
+         META
+    ======================================================= -->
+
+    <meta
+        charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        http-equiv="X-UA-Compatible"
+        content="IE=edge">
+
+    <meta
+        name="description"
+        content="DaMail Dashboard">
+
+    <meta
+        name="keywords"
+        content="DaMail, Email, Dashboard, cAlchemy NexTech">
+
+    <meta
+        name="author"
+        content="cAlchemy NexTech">
+
+    <!-- ======================================================
+         TITLE
+    ======================================================= -->
+
+    <title>
+
+        DaMail | Dashboard
+
+    </title>
+
+    <!-- ======================================================
+         FAVICON
+    ======================================================= -->
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/images/logo.png">
+
+    <!-- ======================================================
+         GOOGLE FONTS
+    ======================================================= -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ======================================================
+         FONT AWESOME
+    ======================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ======================================================
+         MAIN STYLESHEET
+    ======================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="dashboard.css">
+
+</head>
+
+<body>
+
+<!-- ======================================================
+     LOADING SCREEN
+====================================================== -->
+
+<div
+    id="loading-screen"
+    class="loading-screen">
+
+    <div
+        class="loading-wrapper">
+
+        <img
+            src="assets/images/logo.png"
+            alt="DaMail Logo"
+            class="loading-logo">
+
+        <h1
+            class="loading-title">
+
+            DaMail
+
+        </h1>
+
+        <p
+            class="loading-text">
+
+            Fast. Secure. Reliable
+
+
+        </p>
+
+        <div
+            class="loading-spinner">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================================================
+     APPLICATION
+====================================================== -->
+
+<div
+    id="dashboard"
+
+    class="dashboard">
+
+    <!-- ==================================================
+         SIDEBAR
+    =================================================== -->
+
+    <aside
+
+        id="sidebar"
+
+        class="sidebar">
+        <!-- ==================================================
+             SIDEBAR HEADER
+        =================================================== -->
+
+        <div
+            class="sidebar-header">
+
+            <!-- ==========================================
+                 LOGO
+            =========================================== -->
+
+            <a
+                href="dashboard.html"
+                class="logo"
+                aria-label="DaMail Dashboard">
+
+                <img
+                    src="assets/images/logo.png"
+                    alt="DaMail Logo"
+                    class="logo-image">
+
+                <div
+                    class="logo-details">
+
+                    <span
+                        class="logo-title">
+
+                        DaMail
+
+                    </span>
+
+                    <span
+                        class="logo-slogan">
+
+                        Kenya only Reliable
+
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- ==========================================
+                 SIDEBAR TOGGLE
+            =========================================== -->
+
+            <button
+
+                id="sidebar-toggle"
+
+                class="sidebar-toggle"
+
+                type="button"
+
+                aria-label="Toggle Sidebar"
+
+                aria-expanded="false">
+
+                <i
+
+                    class="fa-solid fa-bars">
+
+                </i>
+
+            </button>
+
+        </div>
+
+        <!-- ==================================================
+             USER PROFILE
+        =================================================== -->
+
+        <section
+
+            class="sidebar-profile"
+
+            id="sidebar-profile">
+
+            <div
+                class="profile-avatar">
+
+                <img
+
+                    id="profile-avatar"
+
+                    src="assets/images/calchemy-nextech.jpeg"
+
+                    alt="Profile Avatar">
+
+            </div>
+
+            <div
+                class="profile-information">
+
+                <h3
+
+                    id="profile-name">
+
+                    Loading...
+
+                </h3>
+
+                <p
+
+                    id="profile-email">
+
+                    loading@damail.com
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             COMPOSE BUTTON
+        =================================================== -->
+
+        <button
+
+            id="compose-button"
+
+            class="compose-button"
+
+            type="button">
+
+            <i
+
+                class="fa-solid fa-pen">
+
+            </i>
+
+            <span>
+
+                Compose
+
+            </span>
+
+        </button>
+        <!-- ==================================================
+             SIDEBAR NAVIGATION
+        =================================================== -->
+
+        <nav
+
+            class="sidebar-navigation"
+
+            aria-label="Mailbox Navigation">
+
+            <ul
+
+                class="navigation-list">
+
+                <!-- ======================================
+                     INBOX
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-inbox"
+
+                        class="nav-item active"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-inbox"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Inbox
+
+                        </span>
+
+                        <span
+
+                            id="count-inbox"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     STARRED
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-starred"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-star"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Starred
+
+                        </span>
+
+                        <span
+
+                            id="count-starred"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     IMPORTANT
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-important"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-bookmark"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Important
+
+                        </span>
+
+                        <span
+
+                            id="count-important"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     SENT
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-sent"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Sent
+
+                        </span>
+
+                        <span
+
+                            id="count-sent"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     DRAFTS
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-drafts"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-file"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Drafts
+
+                        </span>
+
+                        <span
+
+                            id="count-drafts"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     SCHEDULED
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-scheduled"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Scheduled
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     SNOOZED
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-snoozed"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-bed"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Snoozed
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     ARCHIVE
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-archive"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-box-archive"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Archive
+
+                        </span>
+
+                        <span
+
+                            id="count-archive"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     SPAM
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-spam"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-ban"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Spam
+
+                        </span>
+
+                        <span
+
+                            id="count-spam"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+                <!-- ======================================
+                     TRASH
+                ======================================= -->
+
+                <li>
+
+                    <button
+
+                        id="nav-trash"
+
+                        class="nav-item"
+
+                        type="button">
+
+                        <span class="nav-icon">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </span>
+
+                        <span class="nav-text">
+
+                            Trash
+
+                        </span>
+
+                        <span
+
+                            id="count-trash"
+
+                            class="nav-count">
+
+                            0
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </nav>
+        <!-- ==================================================
+             LABELS
+        =================================================== -->
+
+        <section
+
+            class="sidebar-section"
+
+            id="labels-section">
+
+            <div
+
+                class="section-header">
+
+                <h4>
+
+                    Labels
+
+                </h4>
+
+                <button
+
+                    id="add-label-button"
+
+                    class="icon-button"
+
+                    type="button"
+
+                    title="Create Label">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+            </div>
+
+            <ul
+
+                id="labels-list"
+
+                class="labels-list">
+
+                <!-- Dynamic Labels -->
+
+            </ul>
+
+        </section>
+
+        <!-- ==================================================
+             STORAGE
+        =================================================== -->
+
+        <section
+
+            class="sidebar-section"
+
+            id="storage-section">
+
+            <div
+
+                class="storage-header">
+
+                <h4>
+
+                    Storage
+
+                </h4>
+
+                <span
+
+                    id="storage-percentage">
+
+                    0%
+
+                </span>
+
+            </div>
+
+            <div
+
+                class="storage-bar">
+
+                <div
+
+                    id="storage-progress"
+
+                    class="storage-progress">
+
+                </div>
+
+            </div>
+
+            <small
+
+                id="storage-text">
+
+                0 MB of 15 GB used
+
+            </small>
+
+        </section>
+
+        <!-- ==================================================
+             SETTINGS
+        =================================================== -->
+
+        <section
+
+            class="sidebar-section"
+
+            id="settings-section">
+
+            <button
+
+                id="settings-button"
+
+                class="nav-item"
+
+                type="button">
+
+                <span class="nav-icon">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                </span>
+
+                <span class="nav-text">
+
+                    Settings
+
+                </span>
+
+            </button>
+
+        </section>
+
+        <!-- ==================================================
+             THEME
+        =================================================== -->
+
+        <section
+
+            class="sidebar-section"
+
+            id="theme-section">
+
+            <button
+
+                id="theme-toggle"
+
+                class="nav-item"
+
+                type="button">
+
+                <span class="nav-icon">
+
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+
+                </span>
+
+                <span class="nav-text">
+
+                    Switch Theme
+
+                </span>
+
+            </button>
+
+        </section>
+
+        <!-- ==================================================
+             FOOTER
+        =================================================== -->
+
+        <footer
+
+            class="sidebar-footer">
+
+            <small>
+
+                DaMail Version 1.0
+
+            </small>
+
+            <small>
+
+                A product of cAlchemy NexTech
+
+            </small>
+
+            <small>
+
+                Rooted in Africa,
+                Building for the World
+
+            </small>
+
+        </footer>
+
+    </aside>
+
+    <!-- ==================================================
+         MAIN CONTENT
+    =================================================== -->
+
+    <main
+
+        id="main-content"
+
+        class="main-content">
+        <!-- ==================================================
+             HEADER
+        =================================================== -->
+
+        <header
+
+            class="dashboard-header"
+
+            id="dashboard-header">
+
+            <!-- ==========================================
+                 LEFT
+            =========================================== -->
+
+            <div
+
+                class="header-left">
+
+                <button
+
+                    id="mobile-menu"
+
+                    class="header-button"
+
+                    type="button"
+
+                    aria-label="Open Menu">
+
+                    <i
+
+                        class="fa-solid fa-bars">
+
+                    </i>
+
+                </button>
+
+                <div
+
+                    class="page-information">
+
+                    <h1
+
+                        id="page-title">
+
+                        Inbox
+
+                    </h1>
+
+                    <p
+
+                        id="page-description">
+
+                        Welcome back to DaMail
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 SEARCH
+            =========================================== -->
+
+            <div
+
+                class="header-search">
+
+                <div
+
+                    class="search-box">
+
+                    <i
+
+                        class="fa-solid fa-magnifying-glass">
+
+                    </i>
+
+                    <input
+
+                        id="search-input"
+
+                        type="search"
+
+                        placeholder="Search mail..."
+
+                        autocomplete="off">
+
+                    <button
+
+                        id="search-clear"
+
+                        type="button"
+
+                        aria-label="Clear Search">
+
+                        <i
+
+                            class="fa-solid fa-xmark">
+
+                        </i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 RIGHT
+            =========================================== -->
+
+            <div
+
+                class="header-right">
+
+                <!-- Refresh -->
+
+                <button
+
+                    id="refresh-mails"
+
+                    class="header-button"
+
+                    type="button"
+
+                    title="Refresh">
+
+                    <i
+
+                        class="fa-solid fa-rotate-right">
+
+                    </i>
+
+                </button>
+
+                <!-- Notifications -->
+
+                <button
+
+                    id="notification-button"
+
+                    class="header-button"
+
+                    type="button"
+
+                    title="Notifications">
+
+                    <i
+
+                        class="fa-solid fa-bell">
+
+                    </i>
+
+                    <span
+
+                        id="notification-count"
+
+                        class="notification-count">
+
+                        0
+
+                    </span>
+
+                </button>
+
+                <!-- Theme -->
+
+                <button
+
+                    id="header-theme-toggle"
+
+                    class="header-button"
+
+                    type="button"
+
+                    title="Theme">
+
+                    <i
+
+                        class="fa-solid fa-circle-half-stroke">
+
+                    </i>
+
+                </button>
+
+                <!-- Profile -->
+
+                <button
+
+                    id="profile-button"
+
+                    class="profile-button"
+
+                    type="button">
+
+                    <img
+
+                        id="header-avatar"
+
+                        src="assets/images/calchemy-nextech.jpeg"
+
+                        alt="Profile">
+
+                    <span
+
+                        id="header-name">
+
+                        Loading...
+
+                    </span>
+
+                    <i
+
+                        class="fa-solid fa-chevron-down">
+
+                    </i>
+
+                </button>
+
+            </div>
+
+        </header>
+        <!-- ==================================================
+             MAIL TOOLBAR
+        =================================================== -->
+
+        <section
+
+            id="mail-toolbar"
+
+            class="mail-toolbar">
+
+            <!-- ==========================================
+                 LEFT ACTIONS
+            =========================================== -->
+
+            <div
+
+                class="toolbar-left">
+
+                <!-- Select All -->
+
+                <label
+
+                    class="toolbar-checkbox">
+
+                    <input
+
+                        id="select-all-mails"
+
+                        type="checkbox">
+
+                    <span></span>
+
+                </label>
+
+                <!-- Refresh -->
+
+                <button
+
+                    id="toolbar-refresh"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Refresh">
+
+                    <i
+
+                        class="fa-solid fa-rotate-right">
+
+                    </i>
+
+                </button>
+
+                <!-- Archive -->
+
+                <button
+
+                    id="toolbar-archive"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Archive">
+
+                    <i
+
+                        class="fa-solid fa-box-archive">
+
+                    </i>
+
+                </button>
+
+                <!-- Spam -->
+
+                <button
+
+                    id="toolbar-spam"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Spam">
+
+                    <i
+
+                        class="fa-solid fa-ban">
+
+                    </i>
+
+                </button>
+
+                <!-- Delete -->
+
+                <button
+
+                    id="toolbar-trash"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Delete">
+
+                    <i
+
+                        class="fa-solid fa-trash">
+
+                    </i>
+
+                </button>
+
+                <!-- Restore -->
+
+                <button
+
+                    id="toolbar-restore"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Restore to Inbox">
+
+                    <i class="fa-solid fa-trash-arrow-up"></i>
+
+                </button>
+
+                <!-- Mark Read -->
+
+                <button
+
+                    id="toolbar-read"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Mark as Read">
+
+                    <i
+
+                        class="fa-solid fa-envelope-open">
+
+                    </i>
+
+                </button>
+
+                <!-- Mark Unread -->
+
+                <button
+
+                    id="toolbar-unread"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Mark as Unread">
+
+                    <i
+
+                        class="fa-solid fa-envelope">
+
+                    </i>
+
+                </button>
+
+                <!-- Star -->
+
+                <button
+
+                    id="toolbar-star"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Star">
+
+                    <i
+
+                        class="fa-regular fa-star">
+
+                    </i>
+
+                </button>
+
+                <!-- Important -->
+
+                <button
+
+                    id="toolbar-important"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Important">
+
+                    <i
+
+                        class="fa-solid fa-bookmark">
+
+                    </i>
+
+                </button>
+
+                <!-- Labels -->
+
+                <button
+
+                    id="toolbar-labels"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Labels">
+
+                    <i
+
+                        class="fa-solid fa-tag">
+
+                    </i>
+
+                </button>
+
+            </div>
+
+            <!-- ==========================================
+                 RIGHT SIDE
+            =========================================== -->
+
+            <div
+
+                class="toolbar-right">
+
+                <span
+
+                    id="selected-count"
+
+                    class="selected-count">
+
+                    0 Selected
+
+                </span>
+
+                <button
+
+                    id="previous-page"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Previous Page">
+
+                    <i
+
+                        class="fa-solid fa-chevron-left">
+
+                    </i>
+
+                </button>
+
+                <span
+
+                    id="page-number"
+
+                    class="page-number">
+
+                    1 / 1
+
+                </span>
+
+                <button
+
+                    id="next-page"
+
+                    class="toolbar-button"
+
+                    type="button"
+
+                    title="Next Page">
+
+                    <i
+
+                        class="fa-solid fa-chevron-right">
+
+                    </i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             WORKSPACE
+        =================================================== -->
+
+        <section
+
+            id="workspace"
+
+            class="workspace">
+        <!-- ==========================================
+             EMAIL LIST PANEL
+        =========================================== -->
+
+        <section
+
+            id="mail-list-panel"
+
+            class="mail-list-panel">
+
+            <!-- ======================================
+                 MAILBOX HEADER
+            ======================================= -->
+
+            <header
+
+                class="mail-list-header">
+
+                <div>
+
+                    <h2
+
+                        id="mailbox-title">
+
+                        Inbox
+
+                    </h2>
+
+                    <small
+
+                        id="mailbox-count">
+
+                        0 Messages
+
+                    </small>
+
+                </div>
+
+                <button
+
+                    id="mailbox-options"
+
+                    class="icon-button"
+
+                    type="button"
+
+                    title="Mailbox Options">
+
+                    <i
+
+                        class="fa-solid fa-ellipsis-vertical">
+
+                    </i>
+
+                </button>
+
+            </header>
+
+            <!-- ======================================
+                 EMAIL LIST CONTAINER
+            ======================================= -->
+
+            <div
+
+                id="mail-list"
+
+                class="mail-list">
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             EMAIL VIEW PANEL
+        =========================================== -->
+
+        <section
+
+            id="mail-view-panel"
+
+            class="mail-view-panel">
+
+            <div
+
+                id="mail-view"
+
+                class="mail-view">
+
+            </div>
+
+        </section>   
+        <!-- ==================================================
+             EMAIL ROW TEMPLATE
+        =================================================== -->
+
+        <template
+
+            id="email-row-template">
+
+            <article
+
+                class="email-row"
+
+                data-email-id="">
+
+                <div
+
+                    class="email-select">
+
+                    <input
+
+                        type="checkbox"
+
+                        class="email-checkbox">
+
+                </div>
+
+                <button
+
+                    class="email-star"
+
+                    type="button">
+
+                    <i
+
+                        class="fa-regular fa-star">
+
+                    </i>
+
+                </button>
+
+                <div
+
+                    class="email-content">
+
+                    <div
+
+                        class="email-header">
+
+                        <span
+
+                            class="email-sender">
+
+                        </span>
+
+                        <span
+
+                            class="email-time">
+
+                        </span>
+
+                    </div>
+
+                    <div
+
+                        class="email-subject">
+
+                    </div>
+
+                    <div
+
+                        class="email-snippet">
+
+                    </div>
+
+                    <div
+
+                        class="email-meta">
+
+                        <span
+
+                            class="email-labels">
+
+                        </span>
+
+                        <span
+
+                            class="email-attachments">
+
+                            <i
+
+                                class="fa-solid fa-paperclip">
+
+                            </i>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </template>
+
+        <!-- ==================================================
+             EMAIL VIEW TEMPLATE
+        =================================================== -->
+
+        <template
+
+            id="email-view-template">
+
+            <article
+
+                class="opened-email"
+
+                data-email-id="">
+
+                <header
+
+                    class="opened-email-header">
+
+                    <button
+
+                        class="email-view-back"
+
+                        type="button"
+
+                        aria-label="Back to mailbox">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                    </button>
+
+                    <h2
+
+                        class="opened-email-subject">
+
+                    </h2>
+
+                    <div
+
+                        class="opened-email-actions">
+
+                        <button
+
+                            class="reply-button"
+
+                            type="button">
+
+                            <i class="fa-solid fa-reply"></i>
+
+                        </button>
+
+                        <button
+
+                            class="reply-all-button"
+
+                            type="button">
+
+                            <i class="fa-solid fa-reply-all"></i>
+
+                        </button>
+
+                        <button
+
+                            class="forward-button"
+
+                            type="button">
+
+                            <i class="fa-solid fa-share"></i>
+
+                        </button>
+
+                    </div>
+
+                </header>
+
+                <section
+
+                    class="opened-email-details">
+
+                    <p>
+
+                        <strong>From:</strong>
+
+                        <span
+
+                            class="opened-email-from">
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>To:</strong>
+
+                        <span
+
+                            class="opened-email-to">
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Date:</strong>
+
+                        <span
+
+                            class="opened-email-date">
+
+                        </span>
+
+                    </p>
+
+                </section>
+
+                <section
+
+                    class="opened-email-body">
+
+                </section>
+
+                <section
+
+                    class="opened-email-attachments">
+
+                </section>
+
+            </article>
+
+        </template>   
+        <!-- ==================================================
+             COMPOSE EMAIL MODAL
+        =================================================== -->
+
+        <div
+
+            id="compose-modal"
+
+            class="compose-modal"
+
+            hidden>
+
+            <div
+
+                class="compose-window">
+
+                <!-- ======================================
+                     HEADER
+                ======================================= -->
+
+                <header
+
+                    class="compose-header">
+
+                    <h2>
+
+                        New Message
+
+                    </h2>
+
+                    <div
+
+                        class="compose-controls">
+
+                        <button
+
+                            id="compose-minimize"
+
+                            type="button"
+
+                            title="Minimize">
+
+                            <i class="fa-solid fa-window-minimize"></i>
+
+                        </button>
+
+                        <button
+
+                            id="compose-maximize"
+
+                            type="button"
+
+                            title="Maximize">
+
+                            <i class="fa-regular fa-square"></i>
+
+                        </button>
+
+                        <button
+
+                            id="compose-close"
+
+                            type="button"
+
+                            title="Close">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                        </button>
+
+                    </div>
+
+                </header>
+
+                <!-- ======================================
+                     FORM
+                ======================================= -->
+
+                <form
+
+                    id="compose-form"
+
+                    enctype="multipart/form-data"
+
+                    autocomplete="off">
+
+                    <!-- TO -->
+
+                    <div
+
+                        class="compose-row">
+
+                        <label>
+
+                            To
+
+                        </label>
+
+                        <input
+
+                            id="compose-to"
+
+                            name="to"
+
+                            type="text"
+
+                            placeholder="Recipients">
+
+                    </div>
+
+                    <!-- CC -->
+
+                    <div
+
+                        class="compose-row">
+
+                        <label>
+
+                            Cc
+
+                        </label>
+
+                        <input
+
+                            id="compose-cc"
+
+                            name="cc"
+
+                            type="text"
+
+                            placeholder="Carbon Copy">
+
+                    </div>
+
+                    <!-- BCC -->
+
+                    <div
+
+                        class="compose-row">
+
+                        <label>
+
+                            Bcc
+
+                        </label>
+
+                        <input
+
+                            id="compose-bcc"
+
+                            name="bcc"
+
+                            type="text"
+
+                            placeholder="Blind Carbon Copy">
+
+                    </div>
+
+                    <!-- SUBJECT -->
+
+                    <div
+
+                        class="compose-row">
+
+                        <input
+
+                            id="compose-subject"
+
+                            name="subject"
+
+                            type="text"
+
+                            placeholder="Subject">
+
+                    </div>
+
+                    <!-- BODY -->
+
+                    <div
+
+                        class="compose-body">
+
+                        <textarea
+
+                            id="compose-body"
+
+                            name="body"
+
+                            placeholder="Write your message...">
+
+                        </textarea>
+
+                    </div>
+
+                    <!-- ATTACHMENTS -->
+
+                    <div
+
+                        class="compose-attachments">
+
+                        <input
+
+                            id="compose-attachment"
+
+                            name="attachment"
+
+                            type="file"
+
+                            hidden>
+
+                        <button
+
+                            id="attachment-button"
+
+                            type="button">
+
+                            <i class="fa-solid fa-paperclip"></i>
+
+                            Attachment
+
+                        </button>
+
+                        <div
+
+                            id="attachment-list">
+
+                        </div>
+
+                    </div>
+
+                    <!-- OPTIONS -->
+
+                    <div
+
+                        class="compose-options">
+
+                        <select
+
+                            id="compose-priority"
+
+                            name="priority">
+
+                            <option value="low">
+
+                                Low
+
+                            </option>
+
+                            <option
+
+                                value="normal"
+
+                                selected>
+
+                                Normal
+
+                            </option>
+
+                            <option value="high">
+
+                                High
+
+                            </option>
+
+                        </select>
+
+                        <input
+
+                            id="compose-labels"
+
+                            name="labels"
+
+                            type="text"
+
+                            placeholder="Labels">
+
+                    </div>
+
+                    <!-- FOOTER -->
+
+                    <footer
+
+                        class="compose-footer">
+
+                        <button
+
+                            id="send-email"
+
+                            type="submit">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                            Send
+
+                        </button>
+
+                        <button
+
+                            id="save-draft"
+
+                            type="button">
+
+                            Save Draft
+
+                        </button>
+
+                        <button
+
+                            id="discard-email"
+
+                            type="button">
+
+                            Discard
+
+                        </button>
+
+                    </footer>
+
+                </form>
+
+            </div>
+
+        </div>    
+        <!-- ==================================================
+             PROFILE DROPDOWN
+        =================================================== -->
+
+        <div
+
+            id="profile-dropdown"
+
+            class="profile-dropdown"
+
+            hidden>
+
+            <div
+
+                class="profile-card">
+
+                <img
+
+                    id="dropdown-avatar"
+
+                    src="assets/images/calchemy-nextech.jpeg"
+
+                    alt="Profile">
+
+                <div
+
+                    class="profile-details">
+
+                    <h3
+
+                        id="dropdown-name">
+
+                        Loading...
+
+                    </h3>
+
+                    <p
+
+                        id="dropdown-email">
+
+                        loading@damail.com
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <button
+
+                id="profile-button-view"
+
+                class="dropdown-item"
+
+                type="button">
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>
+
+                    My Profile
+
+                </span>
+
+            </button>
+
+            <button
+
+                id="settings-dropdown-button"
+
+                class="dropdown-item"
+
+                type="button">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>
+
+                    Settings
+
+                </span>
+
+            </button>
+
+            <button
+
+                id="theme-dropdown-button"
+
+                class="dropdown-item"
+
+                type="button">
+
+                <i class="fa-solid fa-circle-half-stroke"></i>
+
+                <span>
+
+                    Themes
+
+                </span>
+
+            </button>
+
+            <button
+
+                id="logout-button"
+
+                class="dropdown-item danger"
+
+                type="button">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>
+
+                    Logout
+
+                </span>
+
+            </button>
+
+        </div>
+
+        <!-- ==================================================
+             NOTIFICATIONS PANEL
+        =================================================== -->
+
+        <aside
+
+            id="notifications-panel"
+
+            class="notifications-panel"
+
+            hidden>
+
+            <header
+
+                class="notifications-header">
+
+                <h2>
+
+                    Notifications
+
+                </h2>
+
+                <button
+
+                    id="clear-notifications"
+
+                    type="button">
+
+                    Clear All
+
+                </button>
+
+            </header>
+
+            <div
+
+                id="notifications-list"
+
+                class="notifications-list">
+
+            </div>
+
+        </aside>
+
+        <!-- ==================================================
+             LOADING OVERLAY
+        =================================================== -->
+
+        <div
+
+            id="loading-overlay"
+
+            class="loading-overlay"
+
+            hidden>
+
+            <div
+
+                class="loading-box">
+
+                <div
+
+                    class="spinner">
+
+                </div>
+
+                <p
+
+                    id="loading-message">
+
+                    Loading...
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ==================================================
+             TOAST CONTAINER
+        =================================================== -->
+
+        <div
+
+            id="toast-container"
+
+            class="toast-container">
+
+        </div>
+
+        <!-- ==================================================
+             CONFIRMATION MODAL
+        =================================================== -->
+
+        <div
+
+            id="confirm-modal"
+
+            class="confirm-modal"
+
+            hidden>
+
+            <div
+
+                class="confirm-window">
+
+                <h2
+
+                    id="confirm-title">
+
+                    Confirm Action
+
+                </h2>
+
+                <p
+
+                    id="confirm-message">
+
+                    Are you sure?
+
+                </p>
+
+                <div
+
+                    class="confirm-buttons">
+
+                    <button
+
+                        id="confirm-cancel"
+
+                        type="button">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+
+                        id="confirm-continue"
+
+                        type="button">
+
+                        Continue
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- ==================================================
+             LABEL MANAGER
+        =================================================== -->
+
+        <div
+
+            id="label-manager-modal"
+
+            class="label-manager-modal"
+
+            hidden>
+
+            <div
+
+                class="label-manager-window">
+
+                <header
+
+                    class="label-manager-header">
+
+                    <h2>
+
+                        Manage Labels
+
+                    </h2>
+
+                    <button
+
+                        id="close-label-manager"
+
+                        type="button">
+
+                        <i
+
+                            class="fa-solid fa-xmark">
+
+                        </i>
+
+                    </button>
+
+                </header>
+
+                <div
+
+                    id="label-manager-list"
+
+                    class="label-manager-list">
+
+                </div>
+
+                <footer
+
+                    class="label-manager-footer">
+
+                    <button
+
+                        id="create-label-button"
+
+                        type="button">
+
+                        New Label
+
+                    </button>
+
+                </footer>
+
+            </div>
+
+        </div>
+
+        <!-- ==================================================
+             SEARCH RESULTS
+        =================================================== -->
+
+        <section
+
+            id="search-results-panel"
+
+            class="search-results-panel"
+
+            hidden>
+
+            <header
+
+                class="search-results-header">
+
+                <h2>
+
+                    Search Results
+
+                </h2>
+
+                <small
+
+                    id="search-result-count">
+
+                    0 Results
+
+                </small>
+
+            </header>
+
+            <div
+
+                id="search-results"
+
+                class="search-results">
+
+            </div>
+
+        </section>
+
+        <!-- ==================================================
+             CONTEXT MENU
+        =================================================== -->
+
+        <div
+
+            id="context-menu"
+
+            class="context-menu"
+
+            hidden>
+
+            <button
+
+                id="context-reply"
+
+                type="button">
+
+                Reply
+
+            </button>
+
+            <button
+
+                id="context-reply-all"
+
+                type="button">
+
+                Reply All
+
+            </button>
+
+            <button
+
+                id="context-forward"
+
+                type="button">
+
+                Forward
+
+            </button>
+
+            <hr>
+
+            <button
+
+                id="context-star"
+
+                type="button">
+
+                Star
+
+            </button>
+
+            <button
+
+                id="context-important"
+
+                type="button">
+
+                Mark Important
+
+            </button>
+
+            <button
+
+                id="context-archive"
+
+                type="button">
+
+                Archive
+
+            </button>
+
+            <button
+
+                id="context-delete"
+
+                type="button">
+
+                Delete
+
+            </button>
+
+        </div>
+
+        <!-- ==================================================
+             GLOBAL OVERLAY
+        =================================================== -->
+
+        <div
+
+            id="global-overlay"
+
+            class="global-overlay"
+
+            hidden>
+
+        </div>
+
+        <!-- ==================================================
+             APPLICATION DATA
+        =================================================== -->
+
+        <div
+
+            id="app-data"
+
+            hidden
+
+            data-user-id=""
+
+            data-email-id=""
+
+            data-mailbox=""
+
+            data-page="1"
+
+            data-theme="light"
+
+            data-authenticated="false">
+
+        </div>
+        <!-- ==================================================
+             HIDDEN FILE INPUTS
+        =================================================== -->
+
+        <input
+
+            id="hidden-attachment-input"
+
+            type="file"
+
+            name="attachment"
+
+            hidden>
+
+        <input
+
+            id="hidden-avatar-input"
+
+            type="file"
+
+            name="avatar"
+
+            accept="image/*"
+
+            hidden>
+
+        <!-- ==================================================
+             APPLICATION STATUS
+        =================================================== -->
+
+        <div
+
+            id="application-status"
+
+            class="application-status"
+
+            hidden>
+
+            <span
+
+                id="connection-status">
+
+                Connected
+
+            </span>
+
+            <span
+
+                id="sync-status">
+
+                Synced
+
+            </span>
+
+        </div>
+
+        <!-- ==================================================
+             SCREEN READER LIVE REGION
+        =================================================== -->
+
+        <div
+
+            id="live-region"
+
+            class="sr-only"
+
+            aria-live="polite"
+
+            aria-atomic="true">
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script
+
+    src="dashboard.js"
+
+    defer>
+
+</script>
+<!-- ======================================================
+     APPLICATION CONFIGURATION
+====================================================== -->
+
+<div
+
+    id="app-config"
+
+    hidden
+
+    data-api="/api"
+
+    data-version="1.0"
+
+    data-app-name="DaMail"
+
+    data-company="cAlchemy NexTech"
+
+    data-theme="system"
+
+    data-language="en"
+
+    data-timezone="auto">
+
+</div>
+
+<!-- ======================================================
+     PRELOADER FALLBACK
+====================================================== -->
+
+<noscript>
+
+    <div
+
+        class="noscript-message">
+
+        <h2>
+
+            JavaScript Required
+
+        </h2>
+
+        <p>
+
+            DaMail requires JavaScript to function properly.
+
+            Please enable JavaScript and reload this page.
+
+        </p>
+
+    </div>
+
+</noscript>
+
+<!-- ======================================================
+     END OF MAIN APPLICATION
+====================================================== -->
+
+</body>
+
+</html>
