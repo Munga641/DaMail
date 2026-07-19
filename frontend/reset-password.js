@@ -14,11 +14,7 @@
 
 const resetState = {
 
-    identifier: "",
-
-    verificationId: "",
-
-    verificationCode: "",
+    recoveryToken: "",
 
     resetting: false,
 
@@ -44,7 +40,7 @@ const ResetDOM = {
 
         document.getElementById(
 
-            "password"
+            "new-password"
 
         ),
 
@@ -60,7 +56,7 @@ const ResetDOM = {
 
         document.getElementById(
 
-            "reset-button"
+            "reset-password-button"
 
         ),
 
@@ -84,7 +80,7 @@ const ResetDOM = {
 
         document.getElementById(
 
-            "reset-success-step"
+            "reset-success"
 
         ),
 
@@ -191,11 +187,7 @@ Object.assign(
 
                 !recovery ||
 
-                !recovery.identifier ||
-
-                !recovery.verificationId ||
-
-                !recovery.verificationCode
+                !recovery.recoveryToken
 
             ) {
 
@@ -221,17 +213,9 @@ Object.assign(
 
             }
 
-            resetState.identifier =
+            resetState.recoveryToken =
 
-                recovery.identifier;
-
-            resetState.verificationId =
-
-                recovery.verificationId;
-
-            resetState.verificationCode =
-
-                recovery.verificationCode;
+                recovery.recoveryToken;
 
             resetState.verified = true;
 
@@ -283,6 +267,30 @@ Object.assign(
 
                 );
 
+            [
+
+                ["toggle-new-password", ResetDOM.password],
+
+                ["toggle-confirm-password", ResetDOM.confirmPassword]
+
+            ].forEach(
+
+                ([buttonId, input]) => {
+
+                    document.getElementById(buttonId)
+
+                        ?.addEventListener(
+
+                            "click",
+
+                            () => this.toggleVisibility(input, buttonId)
+
+                        );
+
+                }
+
+            );
+
             ResetDOM.loginButton
 
                 ?.addEventListener(
@@ -298,6 +306,52 @@ Object.assign(
                         )
 
                 );
+
+        },
+
+        toggleVisibility(input, buttonId) {
+
+            if (
+
+                !input
+
+            ) {
+
+                return;
+
+            }
+
+            const visible =
+
+                input.type === "text";
+
+            input.type =
+
+                visible
+
+                    ? "password"
+
+                    : "text";
+
+            const icon =
+
+                document.querySelector(`#${buttonId} i`);
+
+            if (
+
+                icon
+
+            ) {
+
+                icon.className =
+
+                    visible
+
+                        ? "fa-solid fa-eye"
+
+                        : "fa-solid fa-eye-slash";
+
+            }
 
         },
 
@@ -480,17 +534,9 @@ Object.assign(
 
             return {
 
-                identifier:
+                recoveryToken:
 
-                    resetState.identifier,
-
-                verificationId:
-
-                    resetState.verificationId,
-
-                verificationCode:
-
-                    resetState.verificationCode,
+                    resetState.recoveryToken,
 
                 password:
 
@@ -608,13 +654,13 @@ Object.assign(
 
                     !response.ok ||
 
-                    response.data?.success === false
+                    !response.success
 
                 ) {
 
                     Toast.error(
 
-                        response.data?.message ||
+                        response.message ||
 
                         "Unable to reset your password."
 
@@ -636,17 +682,19 @@ Object.assign(
 
                 );
 
-                ResetDOM.successSection
+                if (
 
-                    ?.classList.remove(
+                    ResetDOM.successSection
 
-                        "hidden"
+                ) {
 
-                    );
+                    ResetDOM.successSection.hidden = false;
+
+                }
 
                 Toast.success(
 
-                    response.data?.message ||
+                    response.message ||
 
                     "Your password has been reset successfully."
 
@@ -781,11 +829,7 @@ Object.assign(
 
             );
 
-            resetState.identifier = "";
-
-            resetState.verificationId = "";
-
-            resetState.verificationCode = "";
+            resetState.recoveryToken = "";
 
             resetState.verified = false;
 
@@ -821,13 +865,15 @@ Object.assign(
 
                 );
 
-            ResetDOM.successSection
+            if (
 
-                ?.classList.remove(
+                ResetDOM.successSection
 
-                    "hidden"
+            ) {
 
-                );
+                ResetDOM.successSection.hidden = false;
+
+            }
 
         },
 

@@ -135,6 +135,8 @@ const Auth = {};
 const Login = {};
 
 const App = {};
+
+const Theme = {};
 // ======================================================
 // UTILITIES
 // ======================================================
@@ -1055,6 +1057,110 @@ Object.assign(
 // ======================================================
 // API ENGINE
 // ======================================================
+
+Object.assign(
+
+    Theme,
+
+    {
+
+        initialize() {
+
+            const theme =
+
+                localStorage.getItem(
+
+                    CONFIG.STORAGE.THEME
+
+                ) ||
+
+                "light";
+
+            this.apply(
+
+                theme
+
+            );
+
+            const toggle =
+
+                document.getElementById(
+
+                    "theme-toggle"
+
+                );
+
+            if (
+
+                toggle &&
+
+                !toggle.dataset.themeBound
+
+            ) {
+
+                toggle.dataset.themeBound = "true";
+
+                toggle.addEventListener(
+
+                    "click",
+
+                    () => this.toggle()
+
+                );
+
+            }
+
+        },
+
+        apply(theme) {
+
+            const nextTheme =
+
+                theme === "dark"
+
+                    ? "dark"
+
+                    : "light";
+
+            document.documentElement.dataset.theme =
+
+                nextTheme;
+
+            document.body?.classList.toggle(
+
+                "dark",
+
+                nextTheme === "dark"
+
+            );
+
+            localStorage.setItem(
+
+                CONFIG.STORAGE.THEME,
+
+                nextTheme
+
+            );
+
+        },
+
+        toggle() {
+
+            this.apply(
+
+                document.documentElement.dataset.theme === "dark"
+
+                    ? "light"
+
+                    : "dark"
+
+            );
+
+        }
+
+    }
+
+);
 
 Object.assign(
 
@@ -2585,6 +2691,8 @@ Object.assign(
             }
 
             State.initialized = true;
+
+            Theme.initialize();
 
             this.registerGlobalEvents();
 

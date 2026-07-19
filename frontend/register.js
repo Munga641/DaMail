@@ -18,8 +18,6 @@ const registerState = {
 
     usernameAvailable: false,
 
-    emailAvailable: false,
-
     passwordStrong: false,
 
     securityVerified: false
@@ -48,11 +46,19 @@ const RegisterDOM = {
 
         ),
 
-    email:
+    usernameStatus:
 
         document.getElementById(
 
-            "email"
+            "username-status"
+
+        ),
+
+    availabilityButton:
+
+        document.getElementById(
+
+            "check-username"
 
         ),
 
@@ -120,6 +126,14 @@ const RegisterDOM = {
 
         ),
 
+    customQuestion:
+
+        document.getElementById(
+
+            "custom-question"
+
+        ),
+
     terms:
 
         document.getElementById(
@@ -128,11 +142,19 @@ const RegisterDOM = {
 
         ),
 
+    privacy:
+
+        document.getElementById(
+
+            "accept-privacy"
+
+        ),
+
     newsletter:
 
         document.getElementById(
 
-            "newsletter"
+            "receive-updates"
 
         ),
 
@@ -234,21 +256,19 @@ Object.assign(
 
                     () =>
 
-                        this.validateUsername()
+                    this.validateUsername()
 
                 );
 
-            RegisterDOM.email
+            RegisterDOM.availabilityButton
 
                 ?.addEventListener(
 
-                    "blur",
+                "click",
 
-                    () =>
+                () => this.checkUsernameAvailability()
 
-                        this.validateEmail()
-
-                );
+            );
 
             RegisterDOM.password
 
@@ -273,6 +293,122 @@ Object.assign(
                         this.validateConfirmPassword()
 
                 );
+
+            [
+
+                ["toggle-password", RegisterDOM.password],
+
+                ["toggle-confirm-password", RegisterDOM.confirmPassword],
+
+                ["toggle-security-answer", RegisterDOM.securityAnswer]
+
+            ].forEach(
+
+                ([buttonId, input]) => {
+
+                    document.getElementById(buttonId)
+
+                        ?.addEventListener(
+
+                            "click",
+
+                            () => this.toggleVisibility(input, buttonId)
+
+                        );
+
+                }
+
+            );
+
+            RegisterDOM.securityQuestion
+
+                ?.addEventListener(
+
+                    "change",
+
+                    () => {
+
+                        const customGroup =
+
+                            document.getElementById(
+
+                                "custom-question-group"
+
+                            );
+
+                        const isCustom =
+
+                            RegisterDOM.securityQuestion.value === "custom";
+
+                        if (
+
+                            customGroup
+
+                        ) {
+
+                            customGroup.hidden = !isCustom;
+
+                        }
+
+                        if (
+
+                            RegisterDOM.customQuestion
+
+                        ) {
+
+                            RegisterDOM.customQuestion.required = isCustom;
+
+                        }
+
+                    }
+
+                );
+
+        },
+
+        toggleVisibility(input, buttonId) {
+
+            if (
+
+                !input
+
+            ) {
+
+                return;
+
+            }
+
+            const visible =
+
+                input.type === "text";
+
+            input.type =
+
+                visible
+
+                    ? "password"
+
+                    : "text";
+
+            const icon =
+
+                document.querySelector(`#${buttonId} i`);
+
+            if (
+
+                icon
+
+            ) {
+
+                icon.className =
+
+                    visible
+
+                        ? "fa-solid fa-eye"
+
+                        : "fa-solid fa-eye-slash";
+
+            }
 
         },
 
@@ -307,44 +443,6 @@ Object.assign(
             }
 
             registerState.usernameAvailable =
-
-                true;
-
-            return true;
-
-        },
-
-        // =============================================
-        // EMAIL VALIDATION
-        // =============================================
-
-        validateEmail() {
-
-            const email =
-
-                RegisterDOM.email.value
-
-                    .trim();
-
-            if (
-
-                !Utils.isEmail(
-
-                    email
-
-                )
-
-            ) {
-
-                registerState.emailAvailable =
-
-                    false;
-
-                return false;
-
-            }
-
-            registerState.emailAvailable =
 
                 true;
 
@@ -577,77 +675,129 @@ Object.assign(
 
             ) {
 
+                this.setUsernameStatus(
+
+                    "Enter a valid username first.",
+
+                    "error"
+
+                );
+
                 return false;
 
             }
 
-            const response =
+            RegisterDOM.availabilityButton.disabled = true;
 
-                await API.post(
+            try {
 
-                    "/auth/check-username",
+                const response =
 
-                    {
+                    await API.get(
 
-                        username
+                        `/auth/check-username/${encodeURIComponent(username)}`
 
-                    }
+                    );
+
+                registerState.usernameAvailable =
+
+                    response.ok &&
+
+                    response.data?.available === true;
+
+                this.setUsernameStatus(
+
+                    registerState.usernameAvailable
+
+                        ? "Available"
+
+                        : "Already taken",
+
+                    registerState.usernameAvailable
+
+                        ? "success"
+
+                        : "error"
 
                 );
 
-            registerState.usernameAvailable =
+                return registerState.usernameAvailable;
 
-                response.ok &&
+            }
 
-                response.data?.available === true;
+            catch {
 
-            return registerState.usernameAvailable;
+                registerState.usernameAvailable = false;
+
+                this.setUsernameStatus(
+
+                    "Unable to check availability. Please try again.",
+
+                    "error"
+
+                );
+
+                return false;
+
+            }
+
+            finally {
+
+                RegisterDOM.availabilityButton.disabled = false;
+
+            }
 
         },
 
-        // =============================================
-        // CHECK EMAIL AVAILABILITY
-        // =============================================
+        setUsernameStatus(message, status) {
 
-        async checkEmailAvailability() {
+            RegisterDOM.usernameStatus.textContent = message;
 
-            const email =
+            RegisterDOM.usernameStatus.classList.add(
 
-                RegisterDOM.email.value
+                "validation-message"
 
-                    .trim();
+            );
 
-            if (
+            RegisterDOM.usernameStatus.classList.toggle(
 
-                !this.validateEmail()
+                "success",
 
-            ) {
+                status === "success"
 
-                return false;
+            );
 
-            }
+            RegisterDOM.usernameStatus.classList.toggle(
 
-            const response =
+                "error",
 
-                await API.post(
+                status === "error"
 
-                    "/auth/check-email",
+            );
 
-                    {
+            const group =
 
-                        email
+                RegisterDOM.username.closest(
 
-                    }
+                    ".form-group"
 
                 );
 
-            registerState.emailAvailable =
+            group?.classList.toggle(
 
-                response.ok &&
+                "input-valid",
 
-                response.data?.available === true;
+                status === "success"
 
-            return registerState.emailAvailable;
+            );
+
+            group?.classList.toggle(
+
+                "input-invalid",
+
+                status === "error"
+
+            );
 
         },
 
@@ -661,23 +811,49 @@ Object.assign(
 
         ) {
 
+            const characterGroups = [
+
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+
+                "abcdefghijklmnopqrstuvwxyz",
+
+                "0123456789",
+
+                "!@#$%^&*()_-+=<>?"
+
+            ];
+
             const characters =
 
-                "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+                characterGroups.join("");
 
-                "abcdefghijklmnopqrstuvwxyz" +
+            let password =
 
-                "0123456789" +
+                characterGroups.map(
 
-                "!@#$%^&*()_-+=<>?";
+                    group => group[
 
-            let password = "";
+                        crypto.getRandomValues(
+
+                            new Uint32Array(1)
+
+                        )[0] % group.length
+
+                    ]
+
+                ).join("");
 
             const randomValues =
 
                 new Uint32Array(
 
-                    length
+                Math.max(
+
+                    0,
+
+                    length - password.length
+
+                )
 
                 );
 
@@ -745,10 +921,6 @@ Object.assign(
 
                 await this.checkUsernameAvailability();
 
-            const emailValid =
-
-                await this.checkEmailAvailability();
-
             const passwordValid =
 
                 this.validatePassword();
@@ -761,17 +933,45 @@ Object.assign(
 
                 RegisterDOM.terms.checked;
 
+            const acceptedPrivacy =
+
+                RegisterDOM.privacy.checked;
+
+            const namesValid =
+
+                Boolean(
+
+                    RegisterDOM.firstName.value.trim() &&
+
+                    RegisterDOM.lastName.value.trim()
+
+                );
+
+            const securityValid =
+
+                Boolean(
+
+                    this.getSecurityQuestion() &&
+
+                    RegisterDOM.securityAnswer.value.trim()
+
+                );
+
             return (
 
                 usernameValid &&
-
-                emailValid &&
 
                 passwordValid &&
 
                 confirmValid &&
 
-                acceptedTerms
+                securityValid &&
+
+                acceptedTerms &&
+
+                acceptedPrivacy &&
+
+                namesValid
 
             );
 
@@ -796,6 +996,10 @@ Object.assign(
 
         buildPayload() {
 
+            const securityQuestion =
+
+                this.getSecurityQuestion();
+
             return {
 
                 firstName:
@@ -814,10 +1018,6 @@ Object.assign(
 
                     RegisterDOM.username.value.trim(),
 
-                email:
-
-                    RegisterDOM.email.value.trim(),
-
                 password:
 
                     RegisterDOM.password.value,
@@ -830,13 +1030,25 @@ Object.assign(
 
                     RegisterDOM.recoveryEmail.value.trim(),
 
-                securityQuestion:
+                securityQuestions:
 
-                    RegisterDOM.securityQuestion.value,
+                    securityQuestion &&
 
-                securityAnswer:
+                    RegisterDOM.securityAnswer.value.trim()
 
-                    RegisterDOM.securityAnswer.value.trim(),
+                        ? [{
+
+                            question:
+
+                                securityQuestion,
+
+                            answer:
+
+                                RegisterDOM.securityAnswer.value.trim()
+
+                        }]
+
+                        : [],
 
                 newsletter:
 
@@ -844,7 +1056,11 @@ Object.assign(
 
                 acceptTerms:
 
-                    RegisterDOM.terms.checked
+                    RegisterDOM.terms.checked,
+
+                acceptPrivacy:
+
+                    RegisterDOM.privacy.checked
 
             };
 
@@ -926,7 +1142,7 @@ Object.assign(
 
                     Toast.error(
 
-                        response.data?.message ||
+                        response.message ||
 
                         "Registration failed."
 
@@ -938,7 +1154,7 @@ Object.assign(
 
                 Toast.success(
 
-                    response.data?.message ||
+                    response.message ||
 
                     "Account created successfully."
 
@@ -952,7 +1168,7 @@ Object.assign(
 
                 ) {
 
-                    Auth.login(
+                    Auth.createSession(
 
                         response.data.token,
 
@@ -1019,6 +1235,40 @@ Object.assign(
     }
 
 );
+
+Object.assign(
+
+    Register,
+
+    {
+
+        getSecurityQuestion() {
+
+            const selected =
+
+                RegisterDOM.securityQuestion.value;
+
+            if (
+
+                selected !== "custom"
+
+            ) {
+
+                return RegisterDOM.securityQuestion
+
+                    .selectedOptions[0]
+
+                    ?.textContent.trim() || "";
+
+            }
+
+            return RegisterDOM.customQuestion?.value.trim() || "";
+
+        },
+
+    }
+
+);
 // ======================================================
 // REGISTRATION MODULE
 // ======================================================
@@ -1040,8 +1290,6 @@ Object.assign(
             registerState.submitting = false;
 
             registerState.usernameAvailable = false;
-
-            registerState.emailAvailable = false;
 
             registerState.passwordStrong = false;
 

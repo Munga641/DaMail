@@ -18,6 +18,8 @@ const recoveryState = {
 
     recoveryEmail: "",
 
+    recoveryToken: "",
+
     verificationId: "",
 
     verificationCode: "",
@@ -225,9 +227,31 @@ Object.assign(
 
                 "submit",
 
-                event =>
+                event => {
 
-                    event.preventDefault()
+                    event.preventDefault();
+
+                    if (
+
+                        recoveryState.step === 1
+
+                    ) {
+
+                        this.findAccount();
+
+                    }
+
+                    else if (
+
+                        recoveryState.step === 2
+
+                    ) {
+
+                        this.verifySecurityAnswer();
+
+                    }
+
+                }
 
             );
 
@@ -255,39 +279,65 @@ Object.assign(
 
                 );
 
-            RecoveryDOM.sendCodeButton
+            document.getElementById("toggle-security-answer")
 
                 ?.addEventListener(
 
                     "click",
 
-                    () =>
+                    () => {
 
-                        this.sendVerificationCode()
+                        const input =
 
-                );
+                            RecoveryDOM.securityAnswer;
 
-            RecoveryDOM.verifyCodeButton
+                        if (
 
-                ?.addEventListener(
+                            !input
 
-                    "click",
+                        ) {
 
-                    () =>
+                            return;
 
-                        this.verifyCode()
+                        }
 
-                );
+                        const visible =
 
-            RecoveryDOM.resendCodeButton
+                            input.type === "text";
 
-                ?.addEventListener(
+                        input.type =
 
-                    "click",
+                            visible
 
-                    () =>
+                                ? "password"
 
-                        this.resendCode()
+                                : "text";
+
+                        const icon =
+
+                            document.querySelector(
+
+                                "#toggle-security-answer i"
+
+                            );
+
+                        if (
+
+                            icon
+
+                        ) {
+
+                            icon.className =
+
+                                visible
+
+                                    ? "fa-solid fa-eye"
+
+                                    : "fa-solid fa-eye-slash";
+
+                        }
+
+                    }
 
                 );
 
@@ -345,6 +395,8 @@ Object.assign(
 
                         );
 
+                        section.hidden = true;
+
                     }
 
                 }
@@ -367,6 +419,16 @@ Object.assign(
 
                         );
 
+                    if (
+
+                        RecoveryDOM.securityQuestionStep
+
+                    ) {
+
+                        RecoveryDOM.securityQuestionStep.hidden = false;
+
+                    }
+
                     break;
 
                 case 3:
@@ -378,6 +440,16 @@ Object.assign(
                             "hidden"
 
                         );
+
+                    if (
+
+                        RecoveryDOM.emailVerificationStep
+
+                    ) {
+
+                        RecoveryDOM.emailVerificationStep.hidden = false;
+
+                    }
 
                     break;
 
@@ -391,6 +463,16 @@ Object.assign(
 
                         );
 
+                    if (
+
+                        RecoveryDOM.verificationCodeStep
+
+                    ) {
+
+                        RecoveryDOM.verificationCodeStep.hidden = false;
+
+                    }
+
                     break;
 
                 case 5:
@@ -402,6 +484,16 @@ Object.assign(
                             "hidden"
 
                         );
+
+                    if (
+
+                        RecoveryDOM.successStep
+
+                    ) {
+
+                        RecoveryDOM.successStep.hidden = false;
+
+                    }
 
                     break;
 
@@ -453,11 +545,13 @@ Object.assign(
 
                     await API.post(
 
-                        "/auth/recovery/account",
+                        "/auth/forgot-password",
 
                         {
 
-                            identifier
+                            account:
+
+                                identifier
 
                         }
 
@@ -469,13 +563,13 @@ Object.assign(
 
                     !response.ok ||
 
-                    response.data?.success === false
+                    !response.success
 
                 ) {
 
                     Toast.error(
 
-                        response.data?.message ||
+                        response.message ||
 
                         "Account not found."
 
@@ -485,17 +579,41 @@ Object.assign(
 
                 }
 
+                const recovery =
+
+                    response.data;
+
+                if (
+
+                    !recovery?.recoveryToken ||
+
+                    !Array.isArray(
+
+                        recovery.securityQuestions
+
+                    ) ||
+
+                    recovery.securityQuestions.length !== 1
+
+                ) {
+
+                    Toast.error(
+
+                        "Password recovery is unavailable for this account."
+
+                    );
+
+                    return;
+
+                }
+
+                recoveryState.recoveryToken =
+
+                    recovery.recoveryToken;
+
                 RecoveryDOM.securityQuestionText.textContent =
 
-                    response.data.securityQuestion;
-
-                recoveryState.recoveryEmail =
-
-                    response.data.recoveryEmail;
-
-                RecoveryDOM.maskedRecoveryEmail.textContent =
-
-                    response.data.maskedRecoveryEmail;
+                    recovery.securityQuestions[0].question;
 
                 this.showStep(2);
 
@@ -578,15 +696,17 @@ Object.assign(
 
                     await API.post(
 
-                        "/auth/recovery/verify-security-answer",
+                        "/auth/verify-security",
 
                         {
 
-                            identifier:
+                            recoveryToken:
 
-                                recoveryState.identifier,
+                                recoveryState.recoveryToken,
 
-                            answer
+                            answers:
+
+                                [answer]
 
                         }
 
@@ -598,13 +718,13 @@ Object.assign(
 
                     !response.ok ||
 
-                    response.data?.success === false
+                    !response.success
 
                 ) {
 
                     Toast.error(
 
-                        response.data?.message ||
+                        response.message ||
 
                         "Incorrect security answer."
 
@@ -622,7 +742,7 @@ Object.assign(
 
                 );
 
-                this.showStep(3);
+                this.showStep(5);
 
             }
 
@@ -987,17 +1107,9 @@ Object.assign(
 
                 JSON.stringify({
 
-                    identifier:
+                    recoveryToken:
 
-                        recoveryState.identifier,
-
-                    verificationId:
-
-                        recoveryState.verificationId,
-
-                    verificationCode:
-
-                        recoveryState.verificationCode
+                        recoveryState.recoveryToken
 
                 })
 
@@ -1024,6 +1136,8 @@ Object.assign(
             recoveryState.identifier = "";
 
             recoveryState.recoveryEmail = "";
+
+            recoveryState.recoveryToken = "";
 
             recoveryState.verificationId = "";
 

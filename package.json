@@ -2,7 +2,7 @@
   "name": "damail",
   "version": "1.0.0",
   "description": "DaMail - An independent email provider built by cAlchemy NexTech.",
-  "main": "backend/server.js",
+  "main": "electron-app/main.js",
   "type": "commonjs",
   "author": "cAlchemy NexTech",
   "license": "MIT",
@@ -19,6 +19,7 @@
   "scripts": {
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
+    "electron": "electron .",
     "seed-admin": "node backend/database/seedAdmin.js",
     "seed-database": "node backend/database/seedDatabase.js",
     "update-email": "node backend/database/updateUserEmail.js",
@@ -44,6 +45,7 @@
     "validator": "^13.15.35"
   },
   "devDependencies": {
+    "electron": "^43.1.1",
     "nodemon": "^3.1.14"
   }
 }

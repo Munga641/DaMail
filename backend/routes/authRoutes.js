@@ -73,6 +73,8 @@ router.post(
 
     "/logout",
 
+    auth,
+
     authController.logout
 
 );
