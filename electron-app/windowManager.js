@@ -4,7 +4,7 @@
  * Author: cAlchemy NexTech
  * File: windowManager.js
  * Description:
- * Creates and manages the DaMail application window.
+ * Creates and manages the DaMail desktop window.
  * ============================================================
  */
 
@@ -18,7 +18,7 @@ let mainWindow = null;
 /**
  * Creates the main DaMail window.
  *
- * @param {string} url - URL to load.
+ * @param {string} url
  * @returns {BrowserWindow}
  */
 async function createMainWindow(url) {
@@ -34,6 +34,12 @@ async function createMainWindow(url) {
     mainWindow = new BrowserWindow({
 
         title: "DaMail",
+
+        icon: path.join(
+            __dirname,
+            "assets",
+            "icon.png"
+        ),
 
         width: 1440,
         height: 900,
@@ -51,7 +57,10 @@ async function createMainWindow(url) {
 
         webPreferences: {
 
-            preload: path.join(__dirname, "preload.js"),
+            preload: path.join(
+                __dirname,
+                "preload.js"
+            ),
 
             contextIsolation: true,
 
@@ -95,12 +104,14 @@ function getMainWindow() {
 }
 
 /**
- * Determines whether any application window exists.
+ * Returns whether a DaMail window currently exists.
  */
 function hasOpenWindows() {
 
-    return mainWindow !== null &&
-           !mainWindow.isDestroyed();
+    return (
+        mainWindow !== null &&
+        !mainWindow.isDestroyed()
+    );
 
 }
 
