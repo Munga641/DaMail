@@ -94,6 +94,14 @@ async function startApplication() {
         await windowManager.createMainWindow(server.url);
         
         console.log("[Electron] DaMail Desktop is ready.");
+        
+        await notificationManager.showNotification({
+            
+            title: "DaMail Desktop",
+            
+            body: "DaMail has started successfully."
+        
+        });
 
     } catch (error) {
 
