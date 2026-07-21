@@ -17,6 +17,7 @@ const { app } = require("electron");
 
 const serverManager = require("./serverManager");
 const windowManager = require("./windowManager");
+const menuManager = require("./menuManager");
 
 /**
  * Starts the complete DaMail desktop application.
@@ -36,11 +37,17 @@ async function startApplication() {
         console.log(
             `[Electron] Backend running at ${server.url}`
         );
-
+        
+        console.log("[Electron] Creating application menu...");
+        
+        menuManager.createApplicationMenu(server.url);
+        
+        console.log("[Electron] Application menu created.");
+        
         console.log("[Electron] Creating main window...");
-
+        
         await windowManager.createMainWindow(server.url);
-
+        
         console.log("[Electron] DaMail Desktop is ready.");
 
     } catch (error) {

@@ -4,7 +4,7 @@
  * Author: cAlchemy NexTech
  * File: windowManager.js
  * Description:
- * Creates and manages the DaMail desktop window.
+ * Creates and manages DaMail desktop windows.
  * ============================================================
  */
 
@@ -16,30 +16,15 @@ const { BrowserWindow } = require("electron");
 let mainWindow = null;
 
 /**
- * Creates the main DaMail window.
+ * Common BrowserWindow configuration.
  *
- * @param {string} url
- * @returns {BrowserWindow}
+ * @returns {Object}
  */
-async function createMainWindow(url) {
+function getWindowOptions() {
 
-    if (mainWindow && !mainWindow.isDestroyed()) {
-
-        mainWindow.focus();
-
-        return mainWindow;
-
-    }
-
-    mainWindow = new BrowserWindow({
+    return {
 
         title: "DaMail",
-
-        icon: path.join(
-            __dirname,
-            "assets",
-            "icon.png"
-        ),
 
         width: 1440,
         height: 900,
@@ -51,9 +36,15 @@ async function createMainWindow(url) {
 
         show: false,
 
-        autoHideMenuBar: true,
+        autoHideMenuBar: false,
 
         backgroundColor: "#1f2937",
+
+        icon: path.join(
+            __dirname,
+            "assets",
+            "icon.png"
+        ),
 
         webPreferences: {
 
@@ -70,32 +61,89 @@ async function createMainWindow(url) {
 
         }
 
+    };
+
+}
+
+/**
+ * Creates a DaMail window.
+ *
+ * @param {string} url
+ * @returns {Promise<BrowserWindow>}
+ */
+async function createWindow(url) {
+
+    const window = new BrowserWindow(
+        getWindowOptions()
+    );
+
+    window.once("ready-to-show", () => {
+
+        window.show();
+
+        window.focus();
+
     });
 
-    mainWindow.once("ready-to-show", () => {
+    window.on("closed", () => {
 
-        mainWindow.show();
+        if (window === mainWindow) {
 
-        mainWindow.focus();
+            mainWindow = null;
 
-    });
-
-    mainWindow.on("closed", () => {
-
-        mainWindow = null;
+        }
 
     });
 
     console.log(`[Electron] Loading ${url}`);
 
-    await mainWindow.loadURL(url);
+    await window.loadURL(url);
+
+    return window;
+
+}
+
+/**
+ * Creates the main application window.
+ *
+ * @param {string} url
+ * @returns {Promise<BrowserWindow>}
+ */
+async function createMainWindow(url) {
+
+    if (
+        mainWindow &&
+        !mainWindow.isDestroyed()
+    ) {
+
+        mainWindow.focus();
+
+        return mainWindow;
+
+    }
+
+    mainWindow = await createWindow(url);
 
     return mainWindow;
 
 }
 
 /**
- * Returns the current main window.
+ * Creates an additional DaMail window.
+ *
+ * @param {string} url
+ * @returns {Promise<BrowserWindow>}
+ */
+async function createAdditionalWindow(url) {
+
+    return createWindow(url);
+
+}
+
+/**
+ * Returns the main window.
+ *
+ * @returns {BrowserWindow|null}
  */
 function getMainWindow() {
 
@@ -104,13 +152,14 @@ function getMainWindow() {
 }
 
 /**
- * Returns whether a DaMail window currently exists.
+ * Returns true if a window exists.
+ *
+ * @returns {boolean}
  */
 function hasOpenWindows() {
 
     return (
-        mainWindow !== null &&
-        !mainWindow.isDestroyed()
+        BrowserWindow.getAllWindows().length > 0
     );
 
 }
@@ -118,6 +167,7 @@ function hasOpenWindows() {
 module.exports = {
 
     createMainWindow,
+    createAdditionalWindow,
     getMainWindow,
     hasOpenWindows
 
