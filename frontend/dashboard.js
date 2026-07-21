@@ -5748,6 +5748,84 @@ const EVENTS = {
 
         );
 
+        const composeModal = DOM.get("compose-modal");
+        
+        if (composeModal) {
+            
+            const preventDefaults = event => {
+                
+                event.preventDefault();
+                event.stopPropagation();
+            
+            };
+            
+            [
+                
+                "dragenter",                
+                "dragover",                
+                "dragleave",                
+                "drop"            
+            ].forEach(eventName => {
+                
+                composeModal.addEventListener(
+                    eventName,                    
+                    preventDefaults,                    
+                    false
+                
+                );
+            
+            });
+            
+            composeModal.addEventListener(                
+                "dragenter",                
+                () => composeModal.classList.add("drag-over")
+            
+            );
+            
+            composeModal.addEventListener(                
+                "dragover",                
+                () => composeModal.classList.add("drag-over")
+            
+            );
+            
+            composeModal.addEventListener(                
+                "dragleave",                
+                event => {
+                    
+                    if (
+                        
+                        !composeModal.contains(event.relatedTarget)
+                    
+                    ) {
+                        
+                        composeModal.classList.remove("drag-over");
+                    
+                    }
+                
+                }
+            
+            );
+            
+            composeModal.addEventListener(                
+                "drop",                
+                event => {
+                    
+                    composeModal.classList.remove("drag-over");
+                    
+                    const files = event.dataTransfer?.files;
+                    
+                    if (files && files.length) {
+                        
+                        COMPOSE.setAttachments(files);
+                    
+                    }
+                
+                }
+            
+            );
+        
+        }
+
         this.on(
 
             DOM.get("compose-maximize"),
