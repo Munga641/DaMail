@@ -13,11 +13,54 @@
 
 "use strict";
 
-const { app } = require("electron");
+const { app, ipcMain } = require("electron");
 
 const serverManager = require("./serverManager");
 const windowManager = require("./windowManager");
 const menuManager = require("./menuManager");
+const dialogManager = require("./dialogManager");
+const notificationManager = require("./notificationManager");
+const IPC = require("./ipcChannels");
+
+/**
+ * Registers all IPC handlers.
+ */
+function registerIPCHandlers() {
+
+    ipcMain.handle(
+        IPC.DIALOG_OPEN_FILE,
+        async () => {
+
+            return dialogManager.openFileDialog();
+
+        }
+    );
+
+    ipcMain.handle(
+        IPC.DIALOG_SAVE_FILE,
+        async (_, defaultName) => {
+
+            return dialogManager.saveFileDialog(
+                defaultName
+            );
+
+        }
+    );
+
+    ipcMain.handle(
+        IPC.NOTIFICATION_SHOW,
+        async (_, options) => {
+
+            return notificationManager.showNotification(
+                options
+            );
+
+        }
+    );
+
+    console.log("[Electron] IPC handlers registered.");
+
+}
 
 /**
  * Starts the complete DaMail desktop application.
@@ -37,6 +80,8 @@ async function startApplication() {
         console.log(
             `[Electron] Backend running at ${server.url}`
         );
+
+        registerIPCHandlers();
         
         console.log("[Electron] Creating application menu...");
         
