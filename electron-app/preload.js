@@ -4,8 +4,8 @@
  * Author: cAlchemy NexTech
  * File: preload.js
  * Description:
- * Secure bridge between the Electron main process and
- * the DaMail renderer process.
+ * Secure bridge between the DaMail frontend
+ * and Electron.
  * ============================================================
  */
 
@@ -13,29 +13,33 @@
 
 const { contextBridge } = require("electron");
 
-/**
- * Expose a secure DaMail API to the renderer.
- *
- * Additional Electron features will be added here
- * as the desktop application evolves.
- */
-contextBridge.exposeInMainWorld("DaMail", {
+const dialogManager = require("./dialogManager");
+
+contextBridge.exposeInMainWorld("DaMailDesktop", {
 
     /**
-     * Returns information about the desktop application.
+     * Returns true when running
+     * inside the Electron desktop application.
      */
-    getVersion() {
+    isDesktop: true,
 
-        return "1.0.0";
+    /**
+     * Opens the native file picker.
+     */
+    openFileDialog() {
+
+        return dialogManager.openFileDialog();
 
     },
 
     /**
-     * Indicates whether DaMail is running inside Electron.
+     * Opens the native save dialog.
      */
-    isElectron() {
+    saveFileDialog(defaultName) {
 
-        return true;
+        return dialogManager.saveFileDialog(
+            defaultName
+        );
 
     }
 
