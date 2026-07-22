@@ -137,7 +137,7 @@ function createApplicationMenu(serverUrl) {
                     click: async () => {
 
                         await shell.openExternal(
-                            "https://damail.com"
+                            "https://damail.co.ke"
                         );
 
                     }

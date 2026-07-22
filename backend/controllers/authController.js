@@ -269,7 +269,7 @@ exports.register = async (
 
         const email =
 
-            `${cleanUsername}@damail.com`;
+            `${cleanUsername}@${process.env.MAIL_DOMAIN}`
                     //--------------------------------------------------
         // CREATE USER
         //--------------------------------------------------
@@ -3304,7 +3304,7 @@ exports.checkEmail = async (
 
         const email =
 
-            `${username.toLowerCase()}@damail.com`;
+            `${username.toLowerCase()}@${process.env.MAIL_DOMAIN}`
 
         const exists =
 

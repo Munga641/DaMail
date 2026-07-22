@@ -280,7 +280,8 @@ async function seedWelcomeEmail(
 
             user:null,
 
-            email:"noreply@damail.com",
+            email:
+            `noreply@${process.env.MAIL_DOMAIN}`,
 
             name:"DaMail Team"
 

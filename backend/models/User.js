@@ -12,7 +12,8 @@ const bcrypt = require("bcryptjs");
 // CONSTANTS
 // ======================================================
 
-const DEFAULT_DOMAIN = "damail.com";
+const DEFAULT_DOMAIN =
+    process.env.MAIL_DOMAIN || "damail.co.ke";
 
 const DEFAULT_STORAGE = 1024;
 

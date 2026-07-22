@@ -93,7 +93,7 @@ function generateMessageId(){
 
         crypto.randomUUID()
 
-    }@damail.com>`;
+    }@damail.co.ke>`;
 
 }
 

@@ -14,7 +14,8 @@ const User = require("../models/User");
 // CONFIGURATION
 // ======================================================
 
-const DEFAULT_DOMAIN = "damail.com";
+const DEFAULT_DOMAIN =
+    process.env.MAIL_DOMAIN || "damail.co.ke";
 
 // ======================================================
 // UPDATE USER EMAIL
