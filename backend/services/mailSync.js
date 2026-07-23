@@ -269,16 +269,10 @@ async function syncInboxInternal(
 
             });
 
-        if(
-
-            !owner
-
-        ){
-
-            throw new Error(
-
-                "Synchronization account does not exist."
-
+        if (!owner) {  
+            
+            console.log(                
+                "Synchronization skipped. No linked DaMail account."
             );
 
         }
