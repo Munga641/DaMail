@@ -4937,37 +4937,133 @@ const EMAIL_VIEWER = {
     },
 
     async download(attachment) {
-
+        
         if (!attachment?.filename) {
-
+            
             throw new Error("Attachment file is unavailable.");
-
+        
         }
-
+        
         const response = await API.download(
-
-            `${ENDPOINTS.ATTACHMENT.ROOT}/${encodeURIComponent(attachment.filename)}`
-
+            
+            `${ENDPOINTS.ATTACHMENT.ROOT}/${encodeURIComponent(
+            attachment.filename
+        
+            )}`
+        
         );
-
+        
         if (!response.ok) {
-
+            
             throw new Error("Attachment download failed.");
-
+        
         }
+        
+        const blob = await response.blob();
+        
+        /**
+         * Electron Desktop
+         */
+        
+        if (
+            
+            window.DaMailDesktop?.isDesktop
+        
+        ) {
+            
+            const savePath = await window.DaMailDesktop.saveFileDialog(
+                
+                attachment.originalName || attachment.filename
+            
+            );
+            
+            if (!savePath) {
+                
+                return;
+            
+            }
+            
+            const buffer = await blob.arrayBuffer();
+            
+            const bytes = Array.from(
+                
+                new Uint8Array(buffer)
+            
+            );
+            
+            const result = await window.DaMailDesktop.saveAttachment(
+                
+                savePath,
+                
+                bytes
+            
+            );
+            
+            if (!result.success) {
+                
+                throw new Error(result.error);
+            
+            
+            }
 
-        const url = URL.createObjectURL(await response.blob());
-
+            const action = await window.DaMailDesktop.showDownloadCompleteDialog();
+            
+            switch (action) {
+                
+                case 0:
+                    
+                    await window.DaMailDesktop.openFile(
+                        
+                        savePath
+                    
+                    );
+                    
+                    break;
+                    
+                case 1:
+                    
+                    await window.DaMailDesktop.openFile(
+                        
+                        savePath,
+                        
+                        true
+                    
+                    );
+                    
+                    break;
+                    
+                default:
+                    
+                    break;
+                
+            }
+            
+            return;
+        
+        }
+        
+        /**
+         * Web Browser
+         */
+        
+        const url = URL.createObjectURL(blob);
+        
         const link = document.createElement("a");
-
+        
         link.href = url;
-
+        
         link.download = attachment.originalName || attachment.filename;
-
+        
         link.click();
-
-        window.setTimeout(() => URL.revokeObjectURL(url), 0);
-
+        
+        window.setTimeout(
+            
+            () => URL.revokeObjectURL(url),
+            
+            0
+        
+        );
+    
     },
 
     render(email) {
@@ -6305,27 +6401,23 @@ const EVENTS = {
 const ELECTRON = {
 
     enabled:
-
+    
         Boolean(
-
-            window.electron ||
-
-            window.electronAPI
-
+            
+            window.DaMailDesktop
+        
         ),
 
-    api() {
-
+   api() {
+    
         return (
-
-            window.electronAPI ||
-
-            window.electron ||
-
+            
+            window.DaMailDesktop ||
+            
             null
-
+        
         );
-
+    
     },
 
     initialize() {

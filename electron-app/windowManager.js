@@ -57,7 +57,7 @@ function getWindowOptions() {
 
             nodeIntegration: false,
 
-            sandbox: true
+            sandbox: false
 
         }
 
@@ -66,7 +66,7 @@ function getWindowOptions() {
 }
 
 /**
- * Creates a DaMail window.
+ * Creates a BrowserWindow.
  *
  * @param {string} url
  * @returns {Promise<BrowserWindow>}
@@ -77,6 +77,40 @@ async function createWindow(url) {
         getWindowOptions()
     );
 
+    /**
+     * Logs preload failures.
+     */
+    window.webContents.on(
+        "preload-error",
+        (event, preloadPath, error) => {
+
+            console.error("========================================");
+            console.error("[Electron] PRELOAD ERROR");
+            console.error("Path:", preloadPath);
+            console.error(error);
+            console.error("========================================");
+
+        }
+    );
+
+    /**
+     * Logs renderer crashes.
+     */
+    window.webContents.on(
+        "render-process-gone",
+        (event, details) => {
+
+            console.error("========================================");
+            console.error("[Electron] Renderer Process Crashed");
+            console.error(details);
+            console.error("========================================");
+
+        }
+    );
+
+    /**
+     * Window ready.
+     */
     window.once("ready-to-show", () => {
 
         window.show();
@@ -85,6 +119,9 @@ async function createWindow(url) {
 
     });
 
+    /**
+     * Window closed.
+     */
     window.on("closed", () => {
 
         if (window === mainWindow) {
@@ -112,9 +149,19 @@ async function createWindow(url) {
 async function createMainWindow(url) {
 
     if (
+
         mainWindow &&
         !mainWindow.isDestroyed()
+
     ) {
+
+        if (mainWindow.isMinimized()) {
+
+            mainWindow.restore();
+
+        }
+
+        mainWindow.show();
 
         mainWindow.focus();
 
@@ -152,15 +199,13 @@ function getMainWindow() {
 }
 
 /**
- * Returns true if a window exists.
+ * Returns true if any application window exists.
  *
  * @returns {boolean}
  */
 function hasOpenWindows() {
 
-    return (
-        BrowserWindow.getAllWindows().length > 0
-    );
+    return BrowserWindow.getAllWindows().length > 0;
 
 }
 

@@ -13,27 +13,35 @@
 
 "use strict";
 
-const { app, ipcMain } = require("electron");
+const { app, ipcMain, shell } = require("electron");
 
 const serverManager = require("./serverManager");
 const windowManager = require("./windowManager");
 const menuManager = require("./menuManager");
+const trayManager = require("./trayManager");
 const dialogManager = require("./dialogManager");
 const notificationManager = require("./notificationManager");
+const settingsManager = require("./settingsManager");
+const downloadHistory = require("./downloadHistory");
 const IPC = require("./ipcChannels");
+
+const fs = require("fs/promises");
+const path = require("path");
 
 /**
  * Registers all IPC handlers.
  */
 function registerIPCHandlers() {
-
+    
     ipcMain.handle(
         IPC.DIALOG_OPEN_FILE,
+        
         async () => {
-
+            
             return dialogManager.openFileDialog();
-
+        
         }
+    
     );
 
     ipcMain.handle(
@@ -48,12 +56,192 @@ function registerIPCHandlers() {
     );
 
     ipcMain.handle(
+        IPC.DIALOG_SELECT_FOLDER,
+        async () => {
+
+            return dialogManager.selectDownloadFolder();
+
+        }
+    );
+
+    ipcMain.handle(
+        IPC.DIALOG_DOWNLOAD_COMPLETE,
+        async () => {
+
+            return dialogManager.showDownloadCompleteDialog();
+
+        }
+    );
+
+    ipcMain.handle(
+
+        IPC.SAVE_ATTACHMENT,
+
+        async (
+
+            _,
+
+            filePath,
+
+            bytes
+
+        ) => {
+
+            try {
+
+                await fs.writeFile(
+
+                    filePath,
+
+                    Buffer.from(bytes)
+
+                );
+
+                await downloadHistory.addDownload({
+
+                    filename: path.basename(filePath),
+
+                    path: filePath
+
+                });
+
+                const shown = notificationManager.showNotification({
+
+                    type: "downloads",
+
+                    title: "Download Complete",
+
+                    body: "Attachment saved successfully."
+
+                });
+
+                console.log(
+                    "[Electron] Notification shown:",
+                    shown
+                );
+
+                return {
+
+                    success: true,
+
+                    path: filePath
+
+                };
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                return {
+
+                    success: false,
+
+                    error: error.message
+
+                };
+
+            }
+
+        }
+
+    );
+
+    ipcMain.handle(
+
+        IPC.OPEN_FILE,
+
+        async (
+
+            _,
+
+            filePath,
+
+            openFolder = false
+
+        ) => {
+
+            try {
+
+                if (openFolder) {
+
+                    shell.showItemInFolder(filePath);
+
+                    return true;
+
+                }
+
+                const result = await shell.openPath(
+                    filePath
+                );
+
+                return result === "";
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "[Electron] Failed to open file:",
+                    error
+                );
+
+                return false;
+
+            }
+
+        }
+
+    );
+
+    ipcMain.handle(
         IPC.NOTIFICATION_SHOW,
         async (_, options) => {
 
             return notificationManager.showNotification(
                 options
             );
+
+        }
+    );
+
+    /**
+     * ========================================================
+     * Settings IPC
+     * ========================================================
+     */
+
+    ipcMain.handle(
+        IPC.SETTINGS_GET,
+        async () => {
+
+            return settingsManager.getSettings();
+
+        }
+    );
+
+    ipcMain.handle(
+        IPC.SETTINGS_SET,
+        async (_, key, value) => {
+
+            await settingsManager.set(
+                key,
+                value
+            );
+
+            return true;
+
+        }
+    );
+
+    ipcMain.handle(
+        IPC.SETTINGS_RESET,
+        async () => {
+
+            await settingsManager.reset();
+
+            return settingsManager.getSettings();
 
         }
     );
@@ -75,8 +263,14 @@ async function startApplication() {
 
         console.log("[Electron] Waiting for backend...");
 
-        const server = await serverManager.start();
+        app.setName("DaMail");
 
+        const server = await serverManager.start();
+        
+        await settingsManager.initialize();
+        
+        console.log("[Electron] Settings loaded.");
+        
         console.log(
             `[Electron] Backend running at ${server.url}`
         );
@@ -91,18 +285,30 @@ async function startApplication() {
         
         console.log("[Electron] Creating main window...");
         
-        await windowManager.createMainWindow(server.url);
-        
-        console.log("[Electron] DaMail Desktop is ready.");
-        
-        await notificationManager.showNotification({
+        const mainWindow = await windowManager.createMainWindow(
+            server.url
+        );
+
+        mainWindow.on("close", event => {
             
-            title: "DaMail Desktop",
+            if (!app.isQuiting) {
+                
+                event.preventDefault();
+                
+                mainWindow.hide();
+                
+                return;
             
-            body: "DaMail has started successfully."
+            }
         
         });
-
+        
+        trayManager.create(mainWindow);
+        
+        console.log("[Electron] System tray initialized.");
+        
+        console.log("[Electron] DaMail Desktop is ready.");
+ 
     } catch (error) {
 
         console.error("========================================");
