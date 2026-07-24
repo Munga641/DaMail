@@ -21,6 +21,8 @@ const menuManager = require("./menuManager");
 const trayManager = require("./trayManager");
 const dialogManager = require("./dialogManager");
 const notificationManager = require("./notificationManager");
+const startupManager = require("./startupManager");
+const updateManager = require("./updateManager");
 const settingsManager = require("./settingsManager");
 const downloadHistory = require("./downloadHistory");
 const IPC = require("./ipcChannels");
@@ -270,6 +272,27 @@ async function startApplication() {
         await settingsManager.initialize();
         
         console.log("[Electron] Settings loaded.");
+
+        const settings = settingsManager.getSettings();
+        
+        startupManager.setStartup(     
+            
+            settings.general.startOnBoot
+        
+        );
+        
+        console.log(
+            
+            "[Electron] Startup settings applied."
+        
+        );
+
+        updateManager.initialize();
+        
+        console.log(
+            "[Electron] Update manager initialized."
+        
+        );
         
         console.log(
             `[Electron] Backend running at ${server.url}`

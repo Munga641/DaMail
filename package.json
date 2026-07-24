@@ -6,6 +6,11 @@
   "type": "commonjs",
   "author": "cAlchemy NexTech",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Munga641/DaMail.git"
+  },
+  "homepage": "https://github.com/Munga641/DaMail",
   "keywords": [
     "damail",
     "email",
@@ -20,17 +25,21 @@
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
     "electron": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable",
     "seed-admin": "node backend/database/seedAdmin.js",
     "seed-database": "node backend/database/seedDatabase.js",
     "update-email": "node backend/database/updateUserEmail.js",
     "test": "echo \"No tests configured\""
   },
   "dependencies": {
-    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "compression": "^1.8.1",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
+    "electron-updater": "^6.8.9",
     "express": "^5.2.1",
     "express-rate-limit": "^8.5.2",
     "helmet": "^8.2.0",
@@ -46,6 +55,50 @@
   },
   "devDependencies": {
     "electron": "^43.1.1",
+    "electron-builder": "^26.15.3",
     "nodemon": "^3.1.14"
+  },
+  "build": {
+    "appId": "com.calchemynextech.damail",
+    "productName": "DaMail",
+    "artifactName": "${productName}-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "backend/**/*",
+      "electron-app/**/*",
+      "frontend/**/*",
+      "package.json",
+      "!dist/**/*",
+      "!node_modules/.cache/**/*"
+    ],
+    "extraResources": [],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Munga641",
+        "repo": "DaMail",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron-app/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DaMail"
+    }
   }
 }

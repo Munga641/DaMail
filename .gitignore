@@ -1,7 +1,27 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Environment
 .env
-npm-debug.log
 
+# Logs
+*.log
+npm-debug.log*
 
+# User uploads
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# Build output
+dist/
+release/
+
+# Coverage
+coverage/
+
+# VS Code
+.vscode/
+
+# Operating System
+.DS_Store
+Thumbs.db
