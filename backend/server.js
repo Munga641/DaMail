@@ -914,37 +914,67 @@ async function startup(){
 
         //--------------------------------------------------
         // SMTP
-        //--------------------------------------------------
-
+        // --------------------------------------------------
+        
         console.log(
-
+            
             "Verifying SMTP server..."
-
+        
         );
-
+        
         const smtpReady =
-
+        
             await verifySMTP();
-
-        if(
-
-            !smtpReady
-
-        ){
-
-            throw new Error(
-
-                "SMTP verification failed."
-
+            
+        if (
+            
+            smtpReady
+        
+        ) {
+            
+            console.log(
+                
+                "SMTP verification completed."
+            
             );
-
+            
         }
-
-        console.log(
-
-            "SMTP verification completed."
-
-        );
+        
+        else {
+            
+            console.warn("");
+            
+            console.warn(
+                
+                "===================================="
+            
+            );
+            
+            console.warn(
+                
+                "WARNING: SMTP server unavailable."
+            
+            );
+            
+            console.warn(
+                
+                "Email sending is temporarily disabled."
+            
+            );
+            
+            console.warn(
+                
+                "DaMail will continue running."
+            
+            );
+            
+            console.warn(
+                
+                "===================================="
+            
+            );
+        
+        }
 
         //--------------------------------------------------
         // INITIAL MAIL SYNC
