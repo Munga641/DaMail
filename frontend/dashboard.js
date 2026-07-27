@@ -19,19 +19,22 @@
 const CONFIG = Object.freeze({
 
     API_BASE: (() => {
-
+        
         const configured =
             document
                 .getElementById("app-config")
                 ?.dataset.api;
-
-        return configured &&
-            /^https?:\/\//i.test(configured)
-            ? configured.replace(/\/$/, "")
-            : "http://localhost:3000/api";
-
+                
+        if (!configured)
+            return `${window.location.origin}/api`;
+        
+        if (/^https?:\/\//i.test(configured))
+            return configured.replace(/\/$/, "");
+        
+        return `${window.location.origin}${configured}`;
+    
     })(),
-
+    
     VERSION:
 
         document
