@@ -4,7 +4,9 @@
  * Author: cAlchemy NexTech
  * File: serverManager.js
  * Description:
- * Starts, monitors, and stops the DaMail Express server.
+ * Resolves which DaMail backend Electron should use.
+ * Development -> localhost
+ * Production -> Render
  * ============================================================
  */
 
@@ -12,169 +14,151 @@
 
 require("dotenv").config();
 
-const { spawn } = require("child_process");
 const http = require("http");
-const path = require("path");
 
-const HOST = process.env.HOST || "localhost";
-const PORT = Number(process.env.PORT) || 3000;
-const HEALTH_ENDPOINT = "/api/auth/health";
+const LOCAL_URL =
+    process.env.LOCAL_API_URL ||
+    "http://localhost:3000";
 
-let serverProcess = null;
+const REMOTE_URL =
+    process.env.REMOTE_API_URL ||
+    "https://damail-1.onrender.com";
+
+const HEALTH =
+    "/api/auth/health";
+
 let serverInfo = null;
 
-/**
- * Wait until the backend is ready.
- *
- * @param {number} timeout
- * @returns {Promise<void>}
- */
-function waitForServer(timeout = 30000) {
+function check(url, timeout = 3000) {
 
-    return new Promise((resolve, reject) => {
+    return new Promise(resolve => {
 
-        const started = Date.now();
+        const request = http.get(
 
-        function checkHealth() {
+            `${url}${HEALTH}`,
 
-            const request = http.get(
-                `http://${HOST}:${PORT}${HEALTH_ENDPOINT}`,
-                (response) => {
+            response => {
 
-                    response.destroy();
+                response.destroy();
 
-                    resolve();
+                resolve(
 
-                }
-            );
+                    response.statusCode === 200
 
-            request.on("error", () => {
+                );
 
-                if (Date.now() - started >= timeout) {
+            }
 
-                    return reject(
-                        new Error(
-                            `Timed out waiting for backend at http://${HOST}:${PORT}`
-                        )
-                    );
+        );
 
-                }
+        request.setTimeout(
 
-                setTimeout(checkHealth, 500);
+            timeout,
 
-            });
+            () => {
 
-        }
+                request.destroy();
 
-        checkHealth();
+                resolve(false);
+
+            }
+
+        );
+
+        request.on(
+
+            "error",
+
+            () => resolve(false)
+
+        );
 
     });
 
 }
 
-/**
- * Starts the DaMail backend.
- *
- * @returns {Promise<object>}
- */
 async function start() {
 
-    if (serverInfo) {
+    if (
+
+        serverInfo
+
+    ) {
 
         return serverInfo;
 
     }
 
-    console.log("[Electron] Launching DaMail backend...");
+    console.log("");
 
-    const backendEntry = path.join(
-        __dirname,
-        "..",
-        "backend",
-        "server.js"
-    );
+    console.log("========================================");
 
-    serverProcess = spawn(
-        process.execPath,
-        [backendEntry],
-        {
-            env: process.env,
-            stdio: "inherit"
-        }
-    );
+    console.log("[Electron] Resolving backend...");
 
-    console.log("[Electron] Backend process started.");
+    console.log("========================================");
 
-    serverProcess.once("error", (error) => {
+    if (
 
-        console.error("[Electron] Failed to start backend:");
+        await check(LOCAL_URL)
 
-        console.error(error);
+    ) {
 
-    });
+        console.log(
 
-    await waitForServer();
+            "[Electron] Using Local Backend"
 
-    serverInfo = {
+        );
 
-        host: HOST,
-        port: PORT,
-        url: `http://${HOST}:${PORT}`,
-        process: serverProcess,
-        startedAt: new Date()
+        serverInfo = {
 
-    };
+            url: LOCAL_URL,
 
-    serverProcess.once("exit", (code) => {
+            mode: "local"
 
-        console.log(`[Electron] Backend exited (${code}).`);
+        };
 
-        serverProcess = null;
-        serverInfo = null;
-
-    });
-
-    return serverInfo;
-
-}
-
-/**
- * Stops the backend.
- *
- * @returns {Promise<void>}
- */
-async function stop() {
-
-    if (!serverProcess) {
-
-        return;
+        return serverInfo;
 
     }
 
-    return new Promise((resolve) => {
+    if (
 
-        serverProcess.once("exit", () => {
+        await check(REMOTE_URL)
 
-            console.log("[Electron] Backend stopped.");
+    ) {
 
-            serverProcess = null;
-            serverInfo = null;
+        console.log(
 
-            resolve();
+            "[Electron] Using Render Backend"
 
-        });
+        );
 
-        serverProcess.kill();
+        serverInfo = {
 
-    });
+            url: REMOTE_URL,
+
+            mode: "remote"
+
+        };
+
+        return serverInfo;
+
+    }
+
+    throw new Error(
+
+        "No DaMail backend is available."
+
+    );
 
 }
 
-/**
- * Returns the current backend status.
- *
- * @returns {object|null}
- */
+async function stop() {
+
+    return;
+
+}
+
 function getStatus() {
 
     return serverInfo;
@@ -184,7 +168,9 @@ function getStatus() {
 module.exports = {
 
     start,
+
     stop,
+
     getStatus
 
 };

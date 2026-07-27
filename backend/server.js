@@ -792,13 +792,13 @@ async function runMailSync(){
 
         );
 
-        await syncInbox();
+        //await syncInbox();
 
-        console.log(
+        // console.log(
 
-            "Mailbox synchronized successfully."
+        //   "Mailbox synchronized successfully."
 
-        );
+        // );
 
     }
 
@@ -890,67 +890,45 @@ async function startup(){
 
         );
 
+//--------------------------------------------------
+// BACKGROUND SERVICES
+//--------------------------------------------------
+
+setImmediate(async () => {
+
         //--------------------------------------------------
         // SMTP
-        // --------------------------------------------------
-        
-        console.log(
+        //--------------------------------------------------
+
+        console.log("");
+
+        console.log("Verifying SMTP server...");
+
+        try {
             
-            "Verifying SMTP server..."
-        
-        );
-        
-        const smtpReady =
-        
-            await verifySMTP();
+            const smtpReady = await verifySMTP();
             
-        if (
-            
-            smtpReady
-        
-        ) {
-            
-            console.log(
+            if (smtpReady) {
                 
-                "SMTP verification completed."
+                console.log("SMTP verification completed.");
             
-            );
+            }
             
+            else {
+                
+                console.warn("SMTP server unavailable.");
+                
+                console.warn("Email sending is temporarily disabled.");
+            
+            }
+        
         }
         
-        else {
+        catch (error) {
             
-            console.warn("");
+            console.error("SMTP startup failed.");
             
-            console.warn(
-                
-                "===================================="
-            
-            );
-            
-            console.warn(
-                
-                "WARNING: SMTP server unavailable."
-            
-            );
-            
-            console.warn(
-                
-                "Email sending is temporarily disabled."
-            
-            );
-            
-            console.warn(
-                
-                "DaMail will continue running."
-            
-            );
-            
-            console.warn(
-                
-                "===================================="
-            
-            );
+            console.error(error.message);
         
         }
 
@@ -958,33 +936,58 @@ async function startup(){
         // INITIAL MAIL SYNC
         //--------------------------------------------------
 
-        console.log(
+        console.log("");
 
-            "Starting initial mailbox synchronization..."
-
-        );
-
-        await runMailSync();
+        console.log("Starting initial mailbox synchronization...");
+        
+        try {
+            
+            await runMailSync();
+            
+            console.log("Mailbox synchronized successfully.");
+        
+        }
+        
+        catch (error) {
+            
+            console.error("Background synchronization failed.");
+            
+            console.error(error.message);
+        
+        }
 
         //--------------------------------------------------
         // SCHEDULED SYNC
         //--------------------------------------------------
 
-        mailSyncTimer =
-
-            setInterval(
-
-                runMailSync,
-
-                60 * 1000
-
-            );
-
-        console.log(
-
-            "Automatic synchronization enabled (60 seconds)."
-
+        mailSyncTimer = setInterval(
+            
+            async () => {
+                
+                try {
+                    
+                    await runMailSync();
+                
+                }
+                
+                catch (error) {
+                    
+                    
+                    console.error("Scheduled synchronization failed.");
+                    
+                    console.error(error.message);
+                
+                }
+            
+            },
+            
+            60 * 1000
+        
         );
+        
+        console.log("Automatic synchronization enabled (60 seconds).");
+    
+    });
 
         //--------------------------------------------------
         // STARTUP SUMMARY
