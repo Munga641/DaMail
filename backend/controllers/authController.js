@@ -350,26 +350,19 @@ exports.register = async (
 
     }
 
-    catch(error){
-
-        console.error(
-
-            "Register Error:",
-
-            error
-
-        );
-
-        return failure(
-
-            res,
-
-            500,
-
-            "Unable to create your DaMail account."
-
-        );
-
+    catch (error) {
+        
+        console.error("========== REGISTER ERROR ==========");
+        console.error(error);
+        console.error(error.stack);
+        
+        return res.status(500).json({
+            success: false,
+            error: error.message,
+            stack: process.env.NODE_ENV === "development"
+            ? error.stack
+            : undefined
+        });
     }
 
 };
