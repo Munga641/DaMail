@@ -269,6 +269,10 @@ app.use(
 
 const allowedOrigins = [
 
+    process.env.CLIENT_URL,
+
+    process.env.APP_URL,
+
     "http://localhost:3000",
 
     "http://127.0.0.1:3000",
@@ -279,63 +283,37 @@ const allowedOrigins = [
 
     "http://localhost:5500",
 
-    "http://127.0.0.1:5500"
+    "http://127.0.0.1:5500",
 
-];
+    "https://damail-1.onrender.com"
+
+].filter(Boolean);
 
 app.use(
 
     cors({
 
-        origin(
+        origin(origin, callback) {
 
-            origin,
-
-            callback
-
-        ){
-
-            if(
+            if (
 
                 !origin ||
 
-                allowedOrigins.includes(
+                allowedOrigins.includes(origin)
 
-                    origin
+            ) {
 
-                )
-
-            ){
-
-                return callback(
-
-                    null,
-
-                    true
-
-                );
+                return callback(null, true);
 
             }
 
-            console.warn(
+            console.warn(`Blocked Origin: ${origin}`);
 
-                `Blocked Origin: ${origin}`
-
-            );
-
-            callback(
-
-                new Error(
-
-                    "Origin not allowed."
-
-                )
-
-            );
+            return callback(new Error("Origin not allowed."));
 
         },
 
-        credentials:true
+        credentials: true
 
     })
 
