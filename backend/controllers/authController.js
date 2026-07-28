@@ -455,23 +455,27 @@ exports.login = async (
 
             });
 
-        if(
-
-            !user
-
-        ){
-
+        if (!user) {
+            
+            console.log("================================");
+            console.log("LOGIN FAILED");
+            console.log("Reason: User not found");
+            console.log("Identifier:", identifier);
+            console.log("================================");
+            
             return failure(
-
                 res,
-
                 401,
-
                 "Invalid username or password."
-
-            );
-
+             );
+            
         }
+        
+        console.log("================================");
+        console.log("USER FOUND");
+        console.log("Username:", user.username);
+        console.log("Email:", user.email);
+        console.log("================================");
 
         //--------------------------------------------------
         // ACCOUNT STATUS
@@ -534,7 +538,7 @@ exports.login = async (
             );
 
         }
-                //--------------------------------------------------
+        //--------------------------------------------------
         // VERIFY PASSWORD
         //--------------------------------------------------
 
@@ -546,26 +550,28 @@ exports.login = async (
 
             );
 
-        if(
-
-            !validPassword
-
-        ){
-
+        if (!validPassword) {
+            
+            console.log("================================");
+            console.log("LOGIN FAILED");
+            console.log("Reason: Invalid password");
+            console.log("User:", user.username);
+            console.log("================================");
+            
             await user.incrementLoginAttempts();
 
             return failure(
-
                 res,
-
                 401,
-
                 "Invalid username or password."
-
-            );
-
+             );
+            
         }
-
+        
+        console.log("================================");
+        console.log("PASSWORD VERIFIED");
+        console.log("================================");
+        
         //--------------------------------------------------
         // RESET LOGIN ATTEMPTS
         //--------------------------------------------------
