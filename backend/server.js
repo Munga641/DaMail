@@ -764,13 +764,13 @@ app.use(
 // MAIL SYNCHRONIZATION
 // ======================================================
 
-async function runMailSync(){
+async function runMailSync() {
 
-    if(
+    if (
 
         mailSyncRunning
 
-    ){
+    ) {
 
         console.log(
 
@@ -782,45 +782,81 @@ async function runMailSync(){
 
     }
 
-    try{
+    mailSyncRunning = true;
 
-        mailSyncRunning = true;
+    try {
+
+        console.log("");
 
         console.log(
 
-            "Synchronizing mailbox..."
+            "================================"
 
         );
 
-        //await syncInbox();
+        console.log(
 
-        // console.log(
-
-        //   "Mailbox synchronized successfully."
-
-        // );
-
-    }
-
-    catch(error){
-
-        console.error(
-
-            "Mail synchronization failed."
+            "Starting mailbox synchronization..."
 
         );
 
-        console.error(
+        console.log(
 
-            error.message
+            "================================"
+
+        );
+
+        await syncInbox();
+
+        console.log(
+
+            "Mailbox synchronized successfully."
 
         );
 
     }
 
-    finally{
+    catch (error) {
+
+        console.error("");
+
+        console.error(
+
+            "================================"
+
+        );
+
+        console.error(
+
+            "MAIL SYNCHRONIZATION FAILED"
+
+        );
+
+        console.error(
+
+            "================================"
+
+        );
+
+        console.error(
+
+            error.stack ||
+
+            error
+
+        );
+
+    }
+
+    finally {
 
         mailSyncRunning = false;
+
+        console.log(
+
+            "Mailbox synchronization finished."
+
+        );
 
     }
 
