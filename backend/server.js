@@ -285,7 +285,7 @@ const allowedOrigins = [
 
     "http://127.0.0.1:5500",
 
-    "https://damail-1.onrender.com"
+    "https://damail.onrender.com"
 
 ].filter(Boolean);
 

@@ -22,7 +22,7 @@ const LOCAL_URL =
 
 const REMOTE_URL =
     process.env.REMOTE_API_URL ||
-    "https://damail-1.onrender.com";
+    "https://damail.onrender.com";
 
 const HEALTH =
     "/api/auth/health";
